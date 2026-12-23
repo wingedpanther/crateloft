@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crateloft: offload and restore</title>
+<style>
+  :root {
+    --slate: #3D4B55; --slate2: #34424B; --side-ink: #E8ECEA; --side-mute: #B2BCBF;
+    --ground: #F2F3EF; --surface: #FFFFFF; --board: #D9DFDF;
+    --tag: #E6D39C; --tag-edge: #CDB879; --tag-ink: #4E3F14;
+    --green: #2E6A57; --sel: #E3EBE5; --ink: #1F2A30; --mute: #58656B; --line: #DCE0DC; --old: #85561A;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #CFD6D3; }
+  body { display: grid; place-items: center; overflow: hidden;
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: var(--ink);
+         -webkit-font-smoothing: antialiased; }
+  #fit { width: 1080px; height: 1350px; transform-origin: 0 0; position: relative; }
+  #stage { position: absolute; inset: 0; width: 1080px; height: 1350px; overflow: hidden;
+           background: radial-gradient(120% 80% at 50% 0%, #EEF1EC 0%, #E2E7E3 60%, #D9DFDB 100%); }
+  .abs { position: absolute; }
+
+  /* Caption area */
+  #brand { left: 64px; top: 64px; display: flex; align-items: center; gap: 16px; }
+  #brand img { width: 60px; height: 60px; }
+  #brand span { font-size: 26px; font-weight: 650; letter-spacing: -0.01em; color: var(--slate); }
+  .cap { left: 64px; top: 146px; font-size: 46px; font-weight: 650; letter-spacing: -0.022em; line-height: 1.1; white-space: nowrap; }
+
+  /* Window */
+  #win { left: 60px; top: 246px; width: 960px; height: 1040px; border-radius: 22px; overflow: hidden; background: var(--ground);
+         box-shadow: 0 40px 80px -30px rgba(20,30,35,.45), 0 10px 24px -10px rgba(20,30,35,.25), 0 0 0 1px rgba(20,30,35,.12); }
+  #side { left: 0; top: 0; width: 220px; height: 100%; background: linear-gradient(#3D4B55, #34424B); color: var(--side-ink); }
+  .lights { left: 22px; top: 22px; display: flex; gap: 8px; }
+  .lights i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+  .nav { left: 12px; width: 196px; height: 40px; border-radius: 9px; display: flex; align-items: center; padding: 0 12px; gap: 11px;
+         font-size: 16px; font-weight: 600; }
+  .nav svg { width: 20px; height: 20px; flex: none; stroke: var(--side-mute); fill: none; stroke-width: 1.6; }
+  .nav .n { margin-left: auto; font-size: 14px; color: var(--side-mute); font-variant-numeric: tabular-nums; font-weight: 500; }
+  .nav .badge { margin-left: auto; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 6px; background: var(--tag); color: var(--tag-ink);
+                font-size: 13px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+  .sidelabel { left: 24px; font-size: 12px; font-weight: 600; color: var(--side-mute); letter-spacing: .02em; }
+  .card { left: 12px; width: 196px; border-radius: 12px; background: rgba(0,0,0,.16); padding: 14px; }
+  .card b { font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .card small { font-size: 13px; color: var(--side-mute); }
+  .bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.16); margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--tag); border-radius: 3px; }
+
+  #content { left: 220px; top: 0; width: 740px; height: 100%; }
+  .scene { position: absolute; inset: 0; }
+  h1 { font-size: 30px; font-weight: 650; letter-spacing: -0.015em; }
+  .sub { font-size: 15px; color: var(--mute); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  #banner { left: 32px; top: 112px; width: 676px; height: 84px; border-radius: 14px; background: var(--tag); color: var(--tag-ink);
+            display: flex; align-items: center; padding: 0 18px 0 20px; gap: 16px; }
+  #banner svg { width: 24px; height: 24px; flex: none; stroke: var(--tag-ink); fill: none; stroke-width: 1.7; }
+  #banner b { display: block; font-size: 17px; font-weight: 650; }
+  #banner span { font-size: 14px; opacity: .85; }
+  .btn { height: 34px; padding: 0 16px; border-radius: 8px; display: inline-grid; place-items: center; font-size: 15px; font-weight: 600;
+         background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px rgba(20,30,35,.14), 0 1px 1px rgba(20,30,35,.06); white-space: nowrap; }
+  .btn.primary { background: var(--green); color: #fff; box-shadow: none; }
+  .btn.ghost { background: transparent; box-shadow: none; color: var(--mute); }
+  #banner .btn { margin-left: auto; }
+  #chips { left: 32px; top: 214px; display: flex; gap: 8px; }
+  .chip { height: 34px; padding: 0 14px; border-radius: 17px; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500;
+          background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .chip.on { background: var(--slate); color: #fff; box-shadow: none; }
+  .chip em { font-style: normal; color: var(--mute); font-size: 13px; }
+  #colhead { left: 0; top: 272px; width: 740px; height: 26px; font-size: 12px; font-weight: 600; color: var(--mute); }
+  #colhead span { position: absolute; top: 4px; }
+  #rows { left: 0; top: 300px; width: 740px; height: 660px; overflow: hidden; }
+  .row { position: absolute; left: 0; width: 740px; height: 72px; overflow: hidden; border-top: 1px solid var(--line); }
+  .row .rowbg { position: absolute; inset: 0; background: var(--sel); opacity: 0; }
+  .row > * { position: absolute; }
+  .check { left: 32px; top: 25px; width: 22px; height: 22px; border-radius: 6px; background: var(--surface); box-shadow: inset 0 0 0 1.5px #A9B3B1; }
+  .check svg { position: absolute; inset: 0; width: 22px; height: 22px; stroke: #fff; stroke-width: 2.6; fill: none; }
+  .tile { width: 40px; height: 40px; border-radius: 10px; color: #fff; font-size: 18px; font-weight: 700; display: grid; place-items: center;
+          box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 1px 2px rgba(20,30,35,.2);
+          background-image: linear-gradient(rgba(255,255,255,.18), rgba(0,0,0,.08)); }
+  .row .tile { left: 70px; top: 16px; }
+  .row .name { left: 124px; top: 15px; font-size: 16px; font-weight: 600; }
+  .row .ver { left: 124px; top: 38px; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .row .last { left: 372px; top: 25px; font-size: 15px; color: var(--mute); }
+  .row .last.old { color: var(--old); }
+  .row .status { left: 520px; top: 18px; width: 120px; font-size: 14px; color: var(--mute); }
+  .row .status .pl { height: 4px; border-radius: 2px; background: var(--line); margin-top: 7px; overflow: hidden; }
+  .row .status .pl i { display: block; height: 100%; background: var(--green); }
+  .row .status.ok { color: var(--green); font-weight: 600; top: 25px; }
+  .row .size { right: 32px; top: 25px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  #bottom { left: 0; top: 960px; width: 740px; height: 80px; background: rgba(255,255,255,.92); border-top: 1px solid var(--line);
+            display: flex; align-items: center; padding: 0 32px; gap: 12px; backdrop-filter: blur(8px); }
+  #bottom .what { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #bottom .what span { font-weight: 400; color: var(--mute); }
+  #bottom .grow { margin-left: auto; display: flex; gap: 10px; }
+  #prog { width: 280px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 8px; }
+  #prog i { display: block; height: 100%; background: var(--green); }
+
+  /* Sheet */
+  #dim { left: 0; top: 0; width: 960px; height: 1040px; background: rgba(24,32,36,.34); }
+  #sheet { left: 150px; top: 0; width: 660px; height: 620px; background: var(--surface); border-radius: 0 0 16px 16px;
+           box-shadow: 0 24px 60px -20px rgba(20,30,35,.5), 0 0 0 1px rgba(20,30,35,.1); }
+  #sheet h2 { position: absolute; left: 32px; top: 28px; font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+  #sheet .lead { position: absolute; left: 32px; top: 66px; width: 596px; font-size: 14px; color: var(--mute); line-height: 1.45; }
+  #sheet .cols { position: absolute; left: 0; top: 124px; width: 660px; height: 412px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  #sheet .left { position: absolute; left: 0; top: 0; width: 230px; height: 100%; border-right: 1px solid var(--line); padding: 12px; }
+  .sapp { position: relative; height: 56px; border-radius: 10px; display: flex; align-items: center; gap: 12px; padding: 0 10px; }
+  .sapp.on { background: var(--ground); }
+  .sapp .tile { width: 32px; height: 32px; font-size: 15px; border-radius: 8px; }
+  .sapp b { display: block; font-size: 14px; font-weight: 600; }
+  .sapp small { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  #sheet .right { position: absolute; left: 230px; top: 0; width: 430px; height: 100%; padding: 16px 26px; }
+  .ticked { font-size: 13px; color: var(--mute); margin-bottom: 8px; }
+  .item { position: relative; height: 54px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+  .item .check { position: relative; left: 0; top: 0; flex: none; }
+  .item .check.on { background: var(--green); box-shadow: none; }
+  .item small { display: block; font-size: 12px; font-weight: 400; color: var(--mute); }
+  .item .sz { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .item.off { color: var(--mute); }
+  #sheet .foot { position: absolute; left: 32px; right: 28px; bottom: 0; height: 84px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mute); }
+  #sheet .foot .grow { margin-left: auto; display: flex; gap: 10px; }
+
+  /* Done */
+  #done .big { position: absolute; left: 0; width: 740px; top: 340px; text-align: center; font-size: 120px; font-weight: 650; letter-spacing: -0.03em;
+               font-variant-numeric: tabular-nums; line-height: 1; }
+  #done .big span { font-size: 40px; letter-spacing: 0; color: var(--mute); margin-left: 10px; }
+  #done .line { position: absolute; left: 110px; width: 520px; top: 490px; text-align: center; font-size: 18px; color: var(--mute); line-height: 1.45; }
+  #done .acts { position: absolute; left: 0; width: 740px; top: 580px; display: flex; justify-content: center; gap: 12px; }
+
+  /* Offloaded */
+  .orow { position: absolute; left: 0; width: 740px; height: 78px; border-top: 1px solid var(--line); overflow: hidden; }
+  .orow > * { position: absolute; }
+  .orow .tile { left: 32px; top: 19px; }
+  .orow .name { left: 88px; top: 17px; font-size: 16px; font-weight: 600; }
+  .orow .ver { left: 88px; top: 41px; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .tagp { left: 290px; top: 26px; height: 26px; padding: 0 10px 0 22px; border-radius: 5px; background: var(--tag); color: var(--tag-ink);
+          box-shadow: inset 0 0 0 1px var(--tag-edge); font-size: 13px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+  .tagp::before { content: ""; position: absolute; left: 9px; top: 10px; width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--tag-ink); opacity: .7; }
+  .orow .loc { left: 410px; top: 28px; font-size: 15px; color: var(--mute); }
+  .orow .sz { right: 132px; top: 28px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .orow .btn { right: 32px; top: 22px; position: absolute; }
+
+  /* Carriers and pointer */
+  .carrier { position: absolute; left: 0; top: 0; will-change: transform; }
+  #pointer { position: absolute; left: 0; top: 0; width: 30px; height: 30px; will-change: transform; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  #hint { right: 64px; bottom: 24px; font-size: 13px; color: rgba(31,42,48,.45); }
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage" aria-label="Crateloft offloads four unused apps with their data, then restores one." role="img">
+  <div id="brand" class="abs"><img alt="" src="data:image/png;base64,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"><span>Crateloft</span></div>
+  <div class="cap abs" data-cap="0">Find the apps you don't use.</div>
+  <div class="cap abs" data-cap="1">See what goes with them.</div>
+  <div class="cap abs" data-cap="2">Pack them away, data and all.</div>
+  <div class="cap abs" data-cap="3">Bring one back when you need it.</div>
+  <div class="cap abs" data-cap="4">It opens as you left it.</div>
+
+  <div id="win" class="abs">
+    <div id="side" class="abs">
+      <div class="lights abs"><i style="background:#EC6A5E"></i><i style="background:#F4BF4F"></i><i style="background:#61C554"></i></div>
+      <div class="nav abs" id="navApps" style="top:64px"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.4"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.4"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.4"/></svg>Apps<span class="n" id="appsN">8</span></div>
+      <div class="nav abs" id="navOff" style="top:108px"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="4" rx="1"/><path d="M4 7.5v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8M8 11h4"/></svg>Offloaded<span class="badge" id="offN">4</span></div>
+      <div class="nav abs" id="navHist" style="top:152px"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.6 1.6"/></svg>History</div>
+      <div class="sidelabel abs" style="top:798px">This Mac</div>
+      <div class="card abs" style="top:820px"><b id="free">41.6 GB</b> <small>free of 245 GB</small><div class="bar"><i id="freebar"></i></div></div>
+      <div class="sidelabel abs" style="top:918px">Offload to</div>
+      <div class="card abs" style="top:940px"><div style="font-size:16px;font-weight:600">This Mac</div><small id="packed">No archives yet</small></div>
+    </div>
+
+    <div id="content" class="abs">
+      <div class="scene" id="apps">
+        <div class="abs" style="left:32px;top:30px"><h1>Apps</h1><div class="sub" id="appsSub">8 apps · 15.7 GB with their data</div></div>
+        <div id="banner" class="abs"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg>
+          <div><b id="banTitle">4 apps haven't been opened in 90 days</b><span id="banSub">Together they take 12.6 GB, data included.</span></div>
+          <div class="btn" id="selBtn">Select them</div></div>
+        <div id="chips" class="abs"><div class="chip on">All</div><div class="chip">Unused 90 days <em id="chipN">4</em></div><div class="chip">Largest</div><div class="chip">Runs in background</div><div class="chip">App Store</div></div>
+        <div id="colhead" class="abs"><span style="left:124px">App ⌃</span><span style="left:372px">Last opened</span><span style="right:32px">Size</span></div>
+        <div id="rows" class="abs"></div>
+        <div id="bottom" class="abs">
+          <div id="bSel"><div class="what" id="bWhat">4 apps <span>· 12.6 GB, data included</span></div></div>
+          <div id="bBusy" style="display:none"><div class="what">Offloading 4 apps</div><div id="prog"><i></i></div></div>
+          <div class="grow" id="bBtns"><div class="btn ghost">Clear</div><div class="btn">Uninstall…</div><div class="btn primary" id="offBtn">Offload…</div></div>
+          <div class="grow" id="bStop" style="display:none"><div class="btn">Stop after this app</div></div>
+        </div>
+      </div>
+
+      <div class="scene" id="done">
+        <div class="big">7.5<span>GB freed</span></div>
+        <div class="line">4 apps filed in Offloaded as No. 0041 to 0044, packed into 5.1 GB on This Mac.</div>
+        <div class="acts"><div class="btn">Restore them</div><div class="btn primary">Done</div></div>
+      </div>
+
+      <div class="scene" id="offl">
+        <div class="abs" style="left:32px;top:30px"><h1>Offloaded</h1><div class="sub" id="offSub">4 apps · 5.1 GB packed, encrypted. Each keeps its settings and data.</div></div>
+        <div class="abs" id="orows" style="left:0;top:112px;width:740px;height:600px"></div>
+      </div>
+    </div>
+
+    <div id="dim" class="abs"></div>
+    <div id="sheet" class="abs">
+      <h2>Offload 4 apps</h2>
+      <div class="lead">Each app and its data are packed into an encrypted archive on this Mac, then removed. Restore puts every file back where it was.</div>
+      <div class="cols">
+        <div class="left" id="sApps"></div>
+        <div class="right">
+          <div class="ticked">3 of 4 ticked</div>
+          <div class="item"><div class="check on"><svg viewBox="0 0 22 22"><path d="M6 11.5l3.2 3.2L16 8"/></svg></div>The app<span class="sz">2.2 GB</span></div>
+          <div class="item"><div class="check on"><svg viewBox="0 0 22 22"><path d="M6 11.5l3.2 3.2L16 8"/></svg></div><div>Settings<small>In 2 places</small></div><span class="sz">1 MB</span></div>
+          <div class="item"><div class="check on"><svg viewBox="0 0 22 22"><path d="M6 11.5l3.2 3.2L16 8"/></svg></div><div>Data<small>Sandbox container</small></div><span class="sz">840 MB</span></div>
+          <div class="item off"><div class="check"></div><div>Caches and logs<small>Left out. The app rebuilds these.</small></div><span class="sz">64 MB</span></div>
+        </div>
+      </div>
+      <div class="foot">Frees 7.5 GB now. Archives take about 5.1 GB.<div class="grow"><div class="btn">Cancel</div><div class="btn primary" id="goBtn">Offload 4 apps</div></div></div>
+    </div>
+  </div>
+
+  <div id="carriers"></div>
+  <svg id="pointer" viewBox="0 0 30 30"><path d="M5 3l0 20 5.2-5 3.6 8.2 3.4-1.5-3.6-8 7.2-.2z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div id="hint" class="abs"></div>
+</div></div>
+
+<script>
+(() => {
+  "use strict";
+  const LOOP = 16.6;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const smooth = (u) => u * u * u * (u * (u * 6 - 15) + 10);     // large moves
+  const out = (u) => 1 - Math.pow(1 - u, 3);                       // arrivals
+  const back = (u) => { const c = 1.5; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); }; // icon overshoot only
+  const lerp = (a, b, u) => a + (b - a) * u;
+
+  // Sample data. Invented names, letter tiles.
+  const APPS = [
+    { n: "Basil Notes", v: "3.4.1", l: "Today", s: "640 MB", c: "#5E8C61" },
+    { n: "Halftone", v: "2.9", l: "8 months ago", s: "3.1 GB", c: "#B5653A", u: 1 },
+    { n: "Kiln", v: "1.12", l: "Over a year ago", s: "2.4 GB", c: "#3E6E8E", u: 1 },
+    { n: "Lumen Draw", v: "5.0.2", l: "Yesterday", s: "1.2 GB", c: "#C49A2C" },
+    { n: "Moss Mail", v: "12.1", l: "2 weeks ago", s: "410 MB", c: "#8A6A4A" },
+    { n: "Parcel Studio", v: "4.2", l: "5 months ago", s: "4.6 GB", c: "#B0563F", u: 1 },
+    { n: "Quarry", v: "0.18", l: "3 days ago", s: "820 MB", c: "#4A5963" },
+    { n: "Tidewater", v: "7.3", l: "7 months ago", s: "2.5 GB", c: "#2F7F8A", u: 1 },
+  ];
+  const UNUSED = [1, 2, 5, 7];
+  const ARCH = { 1: ["No. 0041", "1.3 GB"], 2: ["No. 0042", "0.9 GB"], 5: ["No. 0043", "1.9 GB"], 7: ["No. 0044", "1.0 GB"] };
+  const FREED = { 1: 1.8, 2: 1.5, 5: 2.7, 7: 1.5 };
+
+  // Geometry (stage px)
+  const WIN = { x: 60, y: 246 }, CONTENT_X = 220, ROWS_Y = 300, ROW_H = 72;
+  const NAV_ICON = { apps: { x: 24, y: 74 }, off: { x: 24, y: 118 } };
+
+  // Timeline (seconds)
+  const T = {
+    selPress: 1.6, tick0: 1.72, tickGap: 0.065, barIn: 1.8,
+    offPress: 3.15, sheetIn: 3.3, goPress: 5.25, sheetOut: 5.4,
+    pack0: 5.9, packGap: 0.5, packDur: 0.42, fly: 0.56, close: 0.32,
+    doneIn: 9.0, navOffPress: 11.0, offlIn: 11.1, restorePress: 12.5, appsBack: 12.9, flyBack: 13.4,
+    dip: 15.4,
+  };
+  const packStart = (k) => T.pack0 + k * T.packGap;
+  const landAt = (k) => packStart(k) + T.packDur + 0.02 + T.fly;
+
+  const tileHTML = (a, cls = "") => `<div class="tile ${cls}" style="background-color:${a.c}">${a.n[0]}</div>`;
+  const checkSVG = '<svg viewBox="0 0 22 22"><path d="M6 11.5l3.2 3.2L16 8"/></svg>';
+
+  // Build rows
+  const rowsEl = $("rows");
+  const rowEls = APPS.map((a) => {
+    const r = document.createElement("div");
+    r.className = "row";
+    r.innerHTML = `<div class="rowbg"></div><div class="check">${checkSVG}</div>${tileHTML(a)}
+      <div class="name">${a.n}</div><div class="ver">${a.v}</div><div class="last ${a.u ? "old" : ""}">${a.l}</div>
+      <div class="status"></div><div class="size">${a.s}</div>`;
+    rowsEl.appendChild(r);
+    return { r, bg: r.querySelector(".rowbg"), check: r.querySelector(".check"), tile: r.querySelector(".tile"), status: r.querySelector(".status") };
+  });
+  $("sApps").innerHTML = UNUSED.map((i, k) =>
+    `<div class="sapp ${k === 0 ? "on" : ""}">${tileHTML(APPS[i])}<div><b>${APPS[i].n}</b><small>${APPS[i].s}</small></div></div>`).join("");
+  const orowsEl = $("orows");
+  const orowEls = UNUSED.map((i) => {
+    const a = APPS[i], r = document.createElement("div");
+    r.className = "orow";
+    r.innerHTML = `${tileHTML(a)}<div class="name">${a.n}</div><div class="ver">${a.v} · was ${a.s}</div>
+      <div class="tagp">${ARCH[i][0]}</div><div class="loc">This Mac</div><div class="sz">${ARCH[i][1]}</div><div class="btn">Restore</div>`;
+    orowsEl.appendChild(r);
+    return { r, btn: r.querySelector(".btn") };
+  });
+  const carriers = UNUSED.map((i) => {
+    const d = document.createElement("div");
+    d.className = "carrier";
+    d.innerHTML = tileHTML(APPS[i]);
+    $("carriers").appendChild(d);
+    return d;
+  });
+  const back1 = document.createElement("div");
+  back1.className = "carrier"; back1.innerHTML = tileHTML(APPS[2]); $("carriers").appendChild(back1);
+
+  const caps = [...document.querySelectorAll("[data-cap]")];
+  const CAPS = [[0, -1, 3.3], [1, 3.3, 5.8], [2, 5.8, 11.1], [3, 11.1, 13.6], [4, 13.6, T.dip + 0.3], [0, T.dip + 0.3, 99]];  // the last entry hands over to the first at the loop seam
+
+
+  // Pointer path: [time, x, y]
+  const rowTop = (i) => WIN.y + ROWS_Y + i * ROW_H;
+  const P = [
+    [0, 760, 900], [0.6, 760, 900], [1.45, 912, 400], [2.4, 912, 400], [3.0, 942, 1252], [3.6, 942, 1252],
+    [4.9, 772, 824], [5.6, 772, 824], [6.4, 820, 1000], [10.2, 820, 1000], [10.85, 150, 372], [11.5, 150, 372],
+    [12.3, 948, 453], [13.0, 948, 453], [13.6, 820, 960], [15.6, 820, 960], [16.1, 760, 900], [LOOP, 760, 900],
+  ];
+  const PRESSES = [T.selPress, T.offPress, T.goPress, T.navOffPress, T.restorePress];
+  function pointerAt(t) {
+    let i = 0; while (i < P.length - 2 && t >= P[i + 1][0]) i++;
+    const [t0, x0, y0] = P[i], [t1, x1, y1] = P[i + 1];
+    const u = smooth(seg(t, t0, t1));
+    return [lerp(x0, x1, u), lerp(y0, y1, u)];
+  }
+  const pressAmt = (t, at) => { const d = t - at; return d >= -0.06 && d <= 0.12 ? 1 - Math.abs(d - 0.03) / 0.09 : 0; };
+
+  function place(el, x, y, s = 1, o = 1, lift = 0) {
+    el.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    el.style.opacity = o;
+    el.firstChild.style.boxShadow = `inset 0 0 0 1px rgba(0,0,0,.08), 0 ${1 + 10 * lift}px ${2 + 18 * lift}px rgba(20,30,35,${0.2 + 0.15 * lift})`;
+  }
+
+  function render(t) {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    const dipU = seg(t, T.dip, T.dip + 0.3), riseU = seg(t, T.dip + 0.3, T.dip + 0.6);
+    const reset = t >= T.dip + 0.3;     // after the dip, everything is the opening state
+    const tt = reset ? 0 : t;           // timeline time used for state
+
+    // Captions
+    caps.forEach((c) => { c.style.opacity = 0; });
+    for (const [k, a, b] of CAPS) {
+      if (t >= a && t < b) {
+        const u = out(seg(t, a, a + 0.36)), v = 1 - seg(t, b - 0.24, b);
+        const el = caps[k];
+        el.style.opacity = Math.min(u, v);
+        el.style.transform = `translateY(${(1 - u) * 10}px)`;
+      }
+    }
+
+    // Window dip at the seam
+    const veil = T.dip <= t ? (t < T.dip + 0.3 ? smooth(dipU) : 1 - smooth(riseU)) : 0;
+    $("content").style.opacity = 1 - veil;
+    // Sidebar numbers change at the seam too, so they dip with the content.
+    document.querySelectorAll("#side .n, #side .badge, #side .card").forEach((el) => { el.style.opacity = 1 - veil; });
+
+    // Scenes
+    const doneU = smooth(seg(tt, T.doneIn, T.doneIn + 0.6));
+    const offlU = smooth(seg(tt, T.offlIn, T.offlIn + 0.5));
+    const backU = smooth(seg(tt, T.appsBack, T.appsBack + 0.48));
+    let appsO = 1 - doneU, doneO = doneU * (1 - offlU), offlO = offlU * (1 - backU);
+    if (tt >= T.appsBack) appsO = backU;
+    $("apps").style.opacity = appsO;
+    $("apps").style.transform = `translateY(${(tt < T.appsBack ? doneU : 1 - backU) * -14}px)`;
+    $("done").style.opacity = doneO;
+    $("done").style.transform = `translateY(${(1 - doneU) * 18 + offlU * -14}px)`;
+    $("offl").style.opacity = offlO;
+    $("offl").style.transform = `translateY(${(1 - offlU) * 18 + backU * -14}px)`;
+
+    // Selection ticks
+    const sel = UNUSED.map((i, k) => tt >= T.tick0 + k * T.tickGap && tt < T.doneIn);
+    // Row heights: offloaded rows close after their icon lands; Kiln reopens on return.
+    const heights = APPS.map((a, i) => {
+      const k = UNUSED.indexOf(i);
+      if (k < 0) return ROW_H;
+      if (tt >= T.appsBack) return i === 2 ? ROW_H * out(seg(tt, T.appsBack, T.appsBack + 0.36)) : 0;
+      return ROW_H * (1 - smooth(seg(tt, landAt(k), landAt(k) + T.close)));
+    });
+    let y = 0;
+    rowEls.forEach((e, i) => {
+      const k = UNUSED.indexOf(i);
+      e.r.style.top = y + "px"; e.r.style.height = heights[i] + "px"; y += heights[i];
+      const on = k >= 0 && sel[k];
+      const tickU = k >= 0 ? out(seg(tt, T.tick0 + k * T.tickGap, T.tick0 + k * T.tickGap + 0.12)) : 0;
+      e.check.style.background = on ? "var(--green)" : "var(--surface)";
+      e.check.style.boxShadow = on ? "none" : "inset 0 0 0 1.5px #A9B3B1";
+      e.check.style.transform = `scale(${on ? 1 + 0.12 * Math.sin(Math.PI * tickU) : 1})`;
+      e.check.firstChild.style.opacity = on ? 1 : 0;
+      e.bg.style.opacity = on ? 1 : 0;
+      // Lift on tick (icons only)
+      e.tile.style.transform = on && tt < T.pack0 ? `translateY(${-2 * tickU}px)` : "none";
+      // Status during the batch
+      let st = "", cls = "status";
+      if (k >= 0 && tt >= T.sheetOut && tt < T.doneIn) {
+        const s0 = packStart(k);
+        if (tt < s0) st = "Waiting";
+        else if (tt < s0 + T.packDur) { const p = seg(tt, s0, s0 + T.packDur); st = `Packing ${Math.round(p * 100)}%<div class="pl"><i style="width:${p * 100}%"></i></div>`; }
+        else { st = "✓ Packed"; cls = "status ok"; }
+      }
+      e.status.className = cls; e.status.innerHTML = st;
+      // The tile is hidden while it is flying (or before it flies back)
+      let hide = k >= 0 && tt >= packStart(k) + T.packDur + 0.02 && tt < T.appsBack;
+      if (i === 2 && tt >= T.appsBack && tt < T.flyBack + 0.56) hide = true;
+      e.tile.style.visibility = hide ? "hidden" : "visible";
+    });
+
+    // Banner text and counts
+    const returned = tt >= T.appsBack;
+    $("banTitle").textContent = returned ? "1 app hasn't been opened in 90 days" : "4 apps haven't been opened in 90 days";
+    $("banSub").textContent = returned ? "Together it takes 2.4 GB, data included." : "Together they take 12.6 GB, data included.";
+    $("chipN").textContent = returned ? "1" : "4";
+    $("appsSub").textContent = returned ? "5 apps · 5.5 GB with their data" : "8 apps · 15.7 GB with their data";
+    const landed = UNUSED.filter((i, k) => tt >= landAt(k)).length;
+    const restored = tt >= T.flyBack + 0.56;
+    $("appsN").textContent = 8 - landed + (restored ? 1 : 0);
+    const offCount = landed - (tt >= T.restorePress + 0.1 ? 1 : 0);
+    $("offN").textContent = offCount; $("offN").style.display = offCount > 0 ? "grid" : "none";
+    let free = 41.6; UNUSED.forEach((i, k) => { if (tt >= landAt(k)) free += FREED[i]; }); if (restored) free -= 1.5;
+    $("free").textContent = free.toFixed(1) + " GB"; $("freebar").style.width = (100 - free / 245 * 100) + "%";
+    const packedGB = [0, 1.3, 2.2, 4.1, 5.1][landed] - (tt >= T.restorePress + 0.1 ? 0.9 : 0);
+    $("packed").textContent = landed === 0 ? "No archives yet" : `${offCount} app${offCount === 1 ? "" : "s"} · ${packedGB.toFixed(1)} GB packed, encrypted`;
+
+    // Nav highlight and bumps
+    const onOff = tt >= T.navOffPress + 0.05 && tt < T.appsBack;
+    $("navApps").style.background = !onOff ? "rgba(255,255,255,.10)" : "transparent";
+    $("navOff").style.background = onOff ? "rgba(255,255,255,.10)" : "transparent";
+    let bumpOff = 0; UNUSED.forEach((i, k) => { const d = tt - landAt(k); if (d >= 0 && d < 0.3) bumpOff = Math.max(bumpOff, Math.sin(Math.PI * d / 0.3)); });
+    $("navOff").style.transform = `scale(${1 + 0.05 * bumpOff})`;
+    const dA = tt - (T.flyBack + 0.56);
+    $("navApps").style.transform = `scale(${1 + (dA >= 0 && dA < 0.3 ? 0.05 * Math.sin(Math.PI * dA / 0.3) : 0)})`;
+
+    // Bottom bar: in with the selection, busy during the batch, out when it ends
+    const barU = out(seg(tt, T.barIn, T.barIn + 0.34)) * (1 - smooth(seg(tt, 8.7, 9.0)));
+    $("bottom").style.transform = `translateY(${(1 - barU) * 90}px)`;
+    const busy = tt >= T.sheetOut;
+    $("bSel").style.display = busy ? "none" : ""; $("bBtns").style.display = busy ? "none" : "flex";
+    $("bBusy").style.display = busy ? "" : "none"; $("bStop").style.display = busy ? "flex" : "none";
+    $("prog").firstChild.style.width = (seg(tt, T.pack0, landAt(3)) * 100) + "%";
+
+    // Sheet
+    const sIn = smooth(seg(tt, T.sheetIn, T.sheetIn + 0.44)), sOut = smooth(seg(tt, T.sheetOut, T.sheetOut + 0.36));
+    const sU = sIn * (1 - sOut);
+    $("sheet").style.transform = `translateY(${(sU - 1) * 640}px)`;
+    $("sheet").style.visibility = sU > 0.001 ? "visible" : "hidden";
+    $("dim").style.opacity = sU;
+
+    // Button presses
+    const pressStyle = (el, at) => { const p = pressAmt(tt, at); el.style.transform = `scale(${1 - 0.04 * p})`; el.style.filter = `brightness(${1 - 0.12 * p})`; };
+    pressStyle($("selBtn"), T.selPress); pressStyle($("offBtn"), T.offPress); pressStyle($("goBtn"), T.goPress);
+    pressStyle(orowEls[1].btn, T.restorePress);
+
+    // Offloaded rows: Kiln's row closes after Restore
+    let oy = 0;
+    orowEls.forEach((e, k) => {
+      const h = k === 1 ? 78 * (1 - smooth(seg(tt, T.restorePress + 0.1, T.restorePress + 0.42))) : 78;
+      e.r.style.top = oy + "px"; e.r.style.height = h + "px"; oy += h;
+    });
+    $("offSub").textContent = tt >= T.restorePress + 0.1 ? "3 apps · 4.2 GB packed, encrypted. Each keeps its settings and data." : "4 apps · 5.1 GB packed, encrypted. Each keeps its settings and data.";
+
+    // Carriers: each icon flies from its row into the Offloaded item, which takes it in.
+    UNUSED.forEach((i, k) => {
+      const c = carriers[k], t0 = packStart(k) + T.packDur + 0.02, u = seg(tt, t0, t0 + T.fly);
+      if (tt < t0 || tt > t0 + T.fly || tt >= T.appsBack) { c.style.opacity = 0; return; }
+      const fx = WIN.x + CONTENT_X + 70, fy = WIN.y + ROWS_Y + rowsBefore(i, t0, heights) ;
+      const tx = WIN.x + NAV_ICON.off.x - 10, ty = WIN.y + NAV_ICON.off.y - 10;
+      const x = lerp(fx, tx, smooth(u)), yy = lerp(fy, ty, out(u));
+      const lift = Math.sin(Math.PI * Math.min(1, u * 1.4));
+      const s = u < 0.25 ? 1 + 0.08 * out(u / 0.25) : lerp(1.08, 0.5, smooth((u - 0.25) / 0.75));
+      place(c, x, yy, s, 1 - seg(u, 0.86, 1), lift);
+    });
+    // Restore: Kiln's icon flies out of Offloaded into its reopened row.
+    {
+      const t0 = T.flyBack, u = seg(tt, t0, t0 + 0.56);
+      if (tt < t0 || tt > t0 + 0.56) back1.style.opacity = 0;
+      else {
+        const fx = WIN.x + NAV_ICON.off.x - 10, fy = WIN.y + NAV_ICON.off.y - 10;
+        const tx = WIN.x + CONTENT_X + 70, ty = WIN.y + ROWS_Y + ROW_H + 16;
+        const s = lerp(0.5, 1, back(u));
+        place(back1, lerp(fx, tx, out(u)), lerp(fy, ty, smooth(u)), s, seg(u, 0, 0.12), Math.sin(Math.PI * u));
+      }
+    }
+
+    // Pointer
+    const [px, py] = pointerAt(t);
+    let pr = 0; PRESSES.forEach((a) => { pr = Math.max(pr, pressAmt(t, a)); });
+    $("pointer").style.transform = `translate(${px - 5}px, ${py - 3}px) scale(${1 - 0.12 * pr})`;
+  }
+  // Row y (relative to rows) of row i at time t, given heights at that moment.
+  function rowsBefore(i, t, heights) { let y = 0; for (let j = 0; j < i; j++) y += heights[j]; return y + 16; }
+
+  // Fit the 1080 x 1350 stage to the window
+  function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1350); const f = $("fit"); f.style.transform = `scale(${s})`;
+    f.style.position = "absolute"; f.style.left = (innerWidth - 1080 * s) / 2 + "px"; f.style.top = (innerHeight - 1350 * s) / 2 + "px"; }
+  addEventListener("resize", fit); fit();
+
+  // One clock. ?t=seconds freezes a frame. Space pauses, arrows step between beats.
+  const params = new URLSearchParams(location.search);
+  const BEATS = [0.4, 2.2, 4.4, 7.0, 10.0, 12.0, 14.6];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let playing = !params.has("t") && !reduce, base = performance.now(), held = params.has("t") ? parseFloat(params.get("t")) : (reduce ? 10.0 : 0);
+  const now = () => playing ? held + (performance.now() - base) / 1000 : held;
+  function frame() { render(now()); if (playing) requestAnimationFrame(frame); }
+  function setPlaying(p) { held = now(); base = performance.now(); playing = p; $("hint").textContent = p ? "" : "Paused · space to play · ← → to step"; frame(); }
+  addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); setPlaying(!playing); }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const t = now() % LOOP, dir = e.key === "ArrowRight" ? 1 : -1;
+      const next = dir > 0 ? (BEATS.find((b) => b > t + 0.05) ?? BEATS[0]) : ([...BEATS].reverse().find((b) => b < t - 0.05) ?? BEATS[BEATS.length - 1]);
+      held = next; base = performance.now(); playing = false; setPlaying(false);
+    }
+  });
+  addEventListener("click", () => setPlaying(!playing));
+  if (reduce) $("hint").textContent = "Reduce Motion is on · ← → to step through the flow";
+  frame();
+})();
+</script>
+</body>
+</html>

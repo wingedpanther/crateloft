@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Try Crateloft in your browser</title>
+<meta name="description" content="A working demo of Crateloft with sample apps. Offload, restore, uninstall and put back, all in your browser.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{
+  --slate:#3D4B55;--slate-2:#34424B;--side-ink:#E8ECEA;--side-mute:#B2BCBF;
+  --ground:#F2F3EF;--surface:#FFFFFF;--board:#D9DFDF;--board-ink:#3D4B55;
+  --tag:#E6D39C;--tag-edge:#CDB879;--tag-ink:#4E3F14;--tag-soft:#F3EACB;
+  --green:#2E6A57;--green-text:#2E6A57;--fill:#2E6A57;--fill-hover:#285D4C;--sel:#E3EBE5;
+  --ink:#1F2A30;--mute:#58656B;--line:#DCE0DC;--old:#85561A;--danger:#A4372C;--danger-fill:#A4372C;
+  --scrim:rgba(31,42,48,.26);--desk:#C3CBC9;--shadow:rgba(31,42,48,.34);
+  --e-out:cubic-bezier(.33,1,.68,1);--e-move:cubic-bezier(.65,0,.35,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --slate:#232D33;--slate-2:#1C252A;--side-ink:#E3E8E6;--side-mute:#9AA6AA;
+  --ground:#182024;--surface:#1F272C;--board:#2C383E;--board-ink:#C7D1D3;
+  --tag:#4A4128;--tag-edge:#6E6040;--tag-ink:#EEE2BC;--tag-soft:#2A2A20;
+  --green:#3F8C72;--green-text:#56A98B;--fill:#2F7A61;--fill-hover:#2B735B;--sel:#22332C;
+  --ink:#E4E9E7;--mute:#9AA7AB;--line:#2D383E;--old:#DBA660;--danger:#E3735F;--danger-fill:#B84A38;
+  --scrim:rgba(0,0,0,.42);--desk:#0F1417;--shadow:rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--desk);font:13px/1.38 var(--font);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{cursor:default}
+::selection{background:var(--tag);color:var(--tag-ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* Demo strip (outside the app window) */
+.dstrip{flex:none;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;min-height:46px;padding:7px 20px;background:var(--surface);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute);position:relative;z-index:20}
+.dstrip .mk{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:650;font-size:13.5px;text-decoration:none}
+.dstrip .mk img{width:22px;height:22px;display:block}
+.dstrip .msg{display:flex;align-items:center;gap:8px}
+.dstrip .msg:before{content:"";width:1px;height:16px;background:var(--line)}
+.dstrip .sp{flex:1}
+.sbtn{height:28px;padding:0 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:12.5px;color:var(--ink);transition:background .15s,transform .12s var(--e-out)}
+.sbtn:hover{background:var(--sel)}
+.sbtn:active{transform:scale(.97)}
+.dstrip a.back{color:var(--green-text);font-weight:600;text-decoration:none;padding:0 4px}
+.dstrip a.back:hover{text-decoration:underline;text-underline-offset:3px}
+#holder{flex:1;position:relative;min-height:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1440px;height:880px;transform-origin:0 0}
+
+/* Window */
+.win{position:absolute;left:60px;top:22px;width:1320px;height:770px;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:232px 1fr;background:var(--ground);box-shadow:0 26px 64px var(--shadow),0 0 0 1px rgba(31,42,48,.22)}
+.side{background:var(--slate);color:var(--side-ink);padding:14px 12px 14px;display:flex;flex-direction:column;min-height:0}
+.lights{display:flex;gap:8px;margin:2px 4px 22px}.lights i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.nav button{width:100%;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;font-weight:600;text-align:left;color:var(--side-ink);transition:background .15s}
+.nav button:hover{background:rgba(242,243,239,.08)}
+.nav button[aria-current=page]{background:rgba(242,243,239,.15)}
+.nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav .n{margin-left:auto;font-size:12px;color:var(--side-mute);min-width:18px;text-align:right;font-weight:500}
+.nav .n.tag{background:var(--tag);color:var(--tag-ink);border-radius:4px;padding:0 6px;font-weight:650;min-width:0}
+[data-theme=dark] .nav .n.tag{background:#CDBB84;color:#2B2410}
+.cap{margin:20px 10px 8px;font-size:11px;color:var(--side-mute);font-weight:600}
+.store{margin:0 4px;padding:12px;border-radius:8px;background:var(--slate-2);font-size:12px;color:var(--side-mute)}
+.store b{color:var(--side-ink);font-size:15px;font-weight:650;margin-right:3px}
+.store .tn{margin-top:9px;line-height:1.4}
+.store.pick{display:flex;align-items:center;gap:8px}.store.pick div{flex:1}.store.pick b{display:block;font-size:13.5px}
+.store.pick svg{width:12px;height:12px;stroke:var(--side-mute);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--tag);transition:width .44s var(--e-out)}
+[data-theme=dark] .meter i{background:#CDBB84}
+.side .bottom{margin-top:auto}
+
+/* First-run tips, in the sidebar's empty middle */
+.coach{margin:22px 4px 0;padding:14px 14px 12px;border-radius:9px;background:rgba(242,243,239,.07);box-shadow:inset 0 0 0 1px rgba(242,243,239,.12);font-size:12px;color:var(--side-mute);position:relative}
+.coach h3{font-size:12.5px;font-weight:650;color:var(--side-ink);margin-bottom:8px}
+.coach ol{list-style:none;display:grid;gap:8px}
+.coach li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;line-height:1.35}
+.coach li i{width:18px;height:18px;border-radius:50%;background:rgba(242,243,239,.14);color:var(--side-ink);font:650 10.5px/18px var(--font);font-style:normal;text-align:center;position:relative;transition:background .26s var(--e-out)}
+.coach li i svg{position:absolute;left:4px;top:4px;width:10px;height:10px;stroke:#2B2410;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .26s var(--e-out) .06s}
+.coach li.ok i{background:var(--tag);color:transparent}.coach li.ok i svg{stroke-dashoffset:0}
+[data-theme=dark] .coach li.ok i{background:#CDBB84}
+.coach li.ok span{color:var(--side-mute);text-decoration:line-through;text-decoration-color:rgba(178,188,191,.5)}
+.coach li span{color:var(--side-ink)}
+.coach .next{margin-top:10px;color:var(--side-mute)}
+.coach .x{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--side-mute)}
+.coach .x:hover{background:rgba(242,243,239,.1);color:var(--side-ink)}
+.coach .x svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.tips-again{margin:18px 10px 0;font-size:12px;color:var(--side-mute);text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(178,188,191,.4)}
+
+.main{position:relative;min-width:0;overflow:hidden}
+.view{position:absolute;inset:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:flex-start;gap:16px;padding:22px 28px 14px}
+h1{font-size:24px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
+.sub{color:var(--mute);margin-top:3px}
+.top .end{margin-left:auto;display:flex;gap:8px;align-items:center;padding-top:2px}
+.search{width:250px;height:30px;border-radius:7px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 10px}
+.search svg{width:14px;height:14px;stroke:var(--mute);fill:none;stroke-width:1.6;flex:none}
+.search input{border:0;background:none;outline:0;font:inherit;color:var(--ink);width:100%}
+.search input::placeholder{color:var(--mute)}
+.search:focus-within{border-color:var(--green)}
+.crumb{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.crumb:hover{color:var(--ink)}
+.crumb svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{height:30px;padding:0 14px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:transform .12s var(--e-out),background .15s,opacity .15s}
+.btn:hover{background:var(--sel)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--fill);border-color:var(--fill);color:#fff}
+.btn.primary:hover{background:var(--fill-hover)}
+.btn.danger{background:var(--danger-fill);border-color:var(--danger-fill);color:#fff}
+.btn:disabled{opacity:.45;transform:none}
+.btn:disabled:hover{background:var(--surface)}
+.btn.primary:disabled:hover{background:var(--fill)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--mute)}
+.btn.quiet:hover{background:var(--board);color:var(--ink)}
+
+/* Manila suggestion band */
+.tagban{margin:2px 28px 14px;display:flex;align-items:center;gap:14px;background:var(--tag);color:var(--tag-ink);border-radius:8px;padding:12px 14px 12px 14px;flex:none}
+.tagi{width:20px;height:20px;flex:none;fill:none;stroke:var(--tag-ink);stroke-width:1.5;stroke-linejoin:round}
+.tagban strong{font-size:14.5px;font-weight:650;display:block}
+.tagban .btn{margin-left:auto;border-color:rgba(78,63,20,.2)}
+[data-theme=dark] .tagban .btn{background:#5A4F33;color:#F6ECCB;border-color:#75683F}
+[data-theme=dark] .tagban .btn:hover{background:#665A3A}
+
+.chips{display:flex;gap:8px;padding:0 28px 12px;flex:none}
+.chip{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:6px;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--board)}
+.chip[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+[data-theme=dark] .chip[aria-pressed=true]{background:var(--board-ink);border-color:var(--board-ink);color:#1B2327}
+.chip .c{font-size:11.5px;opacity:.7}
+
+/* Tables */
+.thead,.row{display:grid;align-items:center;column-gap:10px;padding:0 28px}
+.cols-apps{grid-template-columns:28px minmax(240px,2.2fr) 1fr 1fr 168px 84px}
+.cols-off{grid-template-columns:minmax(240px,2fr) 100px 120px 150px 80px 150px}
+.cols-hist{grid-template-columns:minmax(280px,2fr) 190px 170px 84px 16px}
+.cols-entry{grid-template-columns:28px minmax(240px,2fr) 1fr 1fr 80px 84px}
+.thead{height:34px;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--mute);flex:none}
+.thead button{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--mute);height:100%}
+.thead button:hover{color:var(--ink)}
+.thead button[aria-sort]{color:var(--ink)}
+.thead button svg{width:9px;height:9px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.thead button[aria-sort] svg{opacity:1}
+.thead button[aria-sort=descending] svg{transform:rotate(180deg)}
+.r{justify-self:end;text-align:right}
+.list{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--board) transparent}
+.row{height:54px;border-bottom:1px solid var(--line);position:relative;transition:background .15s}
+.row:focus-visible{outline-offset:-2px;border-radius:0}
+.list.pickable .row{cursor:default}
+.row:hover{background:color-mix(in srgb,var(--sel) 55%,transparent)}
+.row.sel{background:var(--sel)}
+.row.locked{color:var(--mute)}
+.row.locked .ic{filter:grayscale(1);opacity:.5}
+.row.link{cursor:pointer}
+.cbx{display:inline-flex;width:18px;height:18px;position:relative}
+.cbx input{appearance:none;width:18px;height:18px;border-radius:5px;border:1.5px solid #98A4A7;background:var(--surface);transition:background .12s var(--e-out),border-color .12s,transform .1s var(--e-out);cursor:pointer;margin:0}
+.cbx input:checked{background:var(--green);border-color:var(--green)}
+.cbx input:disabled{opacity:.35;cursor:default}
+.cbx svg{position:absolute;inset:0;width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .14s var(--e-out)}
+.cbx input:checked+svg{stroke-dashoffset:0}
+.cbx input:active{transform:scale(.9)}
+.app{display:flex;align-items:center;gap:12px;min-width:0}
+.ic{width:32px;height:32px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-weight:650;font-size:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 1px 2px rgba(31,42,48,.18);transition:transform .12s var(--e-out),box-shadow .12s}
+.row.sel .ic{transform:translateY(-1px) scale(1.04);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 4px 10px rgba(31,42,48,.22)}
+.ic.sm{width:24px;height:24px;font-size:11px;border-radius:6px}
+.stack{display:flex}.stack .ic{margin-right:-7px;box-shadow:0 0 0 2px var(--ground)}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr{color:var(--mute);font-size:12px}
+.mute{color:var(--mute)}
+.old{color:var(--old);font-weight:500}
+.badge{display:inline-flex;align-items:center;font-size:11px;padding:2px 7px;border-radius:4px;background:var(--board);color:var(--board-ink);white-space:nowrap;font-weight:500}
+.badge.tagno{background:var(--tag);color:var(--tag-ink);font-weight:650;gap:6px}
+.badge.tagno:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 1.5px var(--tag-edge)}
+.status{display:flex;flex-direction:column;gap:5px;width:100%;font-size:12px;color:var(--mute)}
+.status .pb{height:4px;border-radius:2px;background:var(--board);overflow:hidden}
+.status .pb i{display:block;height:100%;width:0;background:var(--green)}
+.status.ok{flex-direction:row;align-items:center;gap:6px;color:var(--green-text);font-weight:600}
+.status.ok svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chev{width:8px;height:8px;stroke:var(--mute);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.empty{padding:48px 28px;color:var(--mute);max-width:540px}
+.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+/* Bottom bar */
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:0 28px;height:62px;background:var(--surface);border-top:1px solid var(--line);margin-bottom:-62px;transform:translateY(100%);transition:transform .32s var(--e-out),margin .32s var(--e-out)}
+.bar.on{transform:none;margin-bottom:0}
+.bar .sum{font-size:15px;font-weight:650;white-space:nowrap}.bar .sum span{color:var(--mute);font-weight:400}
+.bar .gap{margin-left:auto}
+.prog{flex:1;max-width:460px;display:flex;flex-direction:column;gap:5px}
+.prog .pl{color:var(--mute);font-size:12px}
+.prog .pb{height:6px;border-radius:3px;background:var(--board);overflow:hidden}.prog .pb i{display:block;height:100%;width:0;background:var(--green)}
+
+/* Review sheet */
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .3s var(--e-out);z-index:5}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:50%;top:0;width:840px;height:620px;margin-left:-420px;background:var(--ground);border-radius:0 0 12px 12px;box-shadow:0 18px 50px var(--shadow),0 0 0 1px var(--line);z-index:6;display:grid;grid-template-rows:auto 1fr auto;transform:translateY(-104%);transition:transform .26s cubic-bezier(.32,0,.67,0),visibility 0s linear .26s;visibility:hidden}
+.sheet.on{transform:none;visibility:visible;transition:transform .38s var(--e-move),visibility 0s}
+.sheet .hd{padding:22px 26px 16px}
+.sheet h2{font-size:20px;font-weight:650}
+.sheet .hd p{color:var(--mute);margin-top:4px;max-width:700px}
+.sheet .body{display:grid;grid-template-columns:260px 1fr;min-height:0;border-top:1px solid var(--line)}
+.picks{border-right:1px solid var(--line);overflow:auto;padding:8px;scrollbar-width:thin}
+.pk{width:100%;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;text-align:left;transition:background .15s}
+.pk:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.pk .ic{width:28px;height:28px;font-size:12px;border-radius:7px}
+.pk b{font-weight:600;display:block}
+.pk small{display:block;color:var(--mute);font-size:11.5px}
+.pk.bad small{color:var(--old)}
+.pk[aria-current=true]{background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.files{overflow:auto;padding:16px 24px 18px;scrollbar-width:thin}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px}
+.note svg{width:16px;height:16px;flex:none;stroke:var(--old);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.note b{display:block;font-weight:650}
+.note span{color:var(--mute)}
+.ticked{display:flex;align-items:center;justify-content:space-between;color:var(--mute);margin:4px 0 4px;min-height:28px}
+.ticked .btn{height:26px;padding:0 10px;font-size:12px}
+.grp{display:grid;grid-template-columns:30px 1fr auto;align-items:start;gap:0 6px;padding:11px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+.grp .gl{font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp .gs{color:var(--mute);font-size:12px}
+.grp .also{color:var(--old);font-size:12px;font-weight:500}
+.grp .gz{color:var(--mute);text-align:right}
+.grp .cbx{margin-top:1px}
+.paths{grid-column:2/4;font:11.5px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:var(--mute);margin-top:5px;display:none;word-break:break-all}
+.files.details .paths{display:block}
+.grp.off{opacity:.6}
+.toggle{display:inline-flex;align-items:center;gap:10px;color:var(--ink);cursor:pointer;margin-top:14px}
+.toggle input{appearance:none;width:32px;height:19px;border-radius:10px;background:var(--board);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.toggle input:after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .14s var(--e-out)}
+.toggle input:checked{background:var(--green)}.toggle input:checked:after{transform:translateX(13px)}
+.nofiles{color:var(--mute);margin-top:6px}
+.sheet .ft{display:flex;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 12px 12px}
+.sheet .ft .sum{margin-right:auto;color:var(--ink)}
+
+/* Done */
+.done{position:absolute;inset:0;display:flex;flex-direction:column}
+.done .mid{flex:1;display:grid;place-items:center;text-align:center}
+.done .fig{font-size:84px;font-weight:650;letter-spacing:-.025em;line-height:1}
+.done .fig small{font-size:32px;font-weight:600;letter-spacing:0;margin-left:8px;color:var(--mute)}
+.done p{font-size:16px;color:var(--mute);margin:18px auto 28px;max-width:520px}
+.done .acts{display:flex;gap:10px;justify-content:center}
+.done .acts .btn{height:34px;padding:0 18px}
+.lowband{display:flex;align-items:center;gap:14px;margin:0 28px 24px;padding:12px 16px;border-radius:8px;background:var(--tag);color:var(--tag-ink)}
+.lowband .btn{margin-left:auto;border-color:rgba(78,63,20,.2)}
+[data-theme=dark] .lowband .btn{background:#5A4F33;color:#F6ECCB;border-color:#75683F}
+
+/* Offloaded */
+.askband{display:flex;align-items:center;gap:14px;padding:14px 28px;background:var(--tag-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex:none}
+.askband b{display:block;font-weight:650}
+.askband span{color:var(--mute)}
+.askband .acts{margin-left:auto;display:flex;gap:8px;flex:none}
+.rowact{display:flex;gap:4px;align-items:center;justify-self:end}
+.btn.ell{width:30px;padding:0;justify-content:center}
+.btn.ell svg{width:16px;height:16px;fill:currentColor}
+.menu{position:absolute;right:28px;top:46px;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px var(--shadow);padding:4px;min-width:240px}
+.menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:5px}
+.menu button:hover:not(:disabled){background:var(--sel)}
+.menu button:disabled{color:var(--mute);opacity:.7}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.menu .red{color:var(--danger)}
+.row.confirm{background:color-mix(in srgb,var(--danger) 8%,var(--ground))}
+.row.confirm .ask{grid-column:1/4}
+.row.confirm .ask b{font-weight:650;display:block}
+.row.confirm .ask span{color:var(--mute)}
+.row.confirm .rowact{grid-column:4/7}
+
+/* Dock with the Trash target */
+.dock{position:absolute;left:50%;top:801px;transform:translateX(-50%);height:56px;padding:6px 10px;display:flex;gap:9px;align-items:center;border-radius:16px;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+[data-theme=dark] .dock{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.dock i{width:42px;height:42px;border-radius:10px;background:rgba(61,75,85,.22)}
+[data-theme=dark] .dock i{background:rgba(255,255,255,.07)}
+.dock .me{background:none;display:block}
+.dock .me img{width:42px;height:42px;display:block}
+.dock .sepd{width:1px;height:36px;border-radius:0;background:rgba(31,42,48,.22)}
+.dock .trash{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.dock .trash svg{width:36px;height:36px;stroke:#3D4B55;fill:rgba(255,255,255,.75);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.dock .trash .paper{opacity:0;transition:opacity .26s}
+.dock .trash.full .paper{opacity:1}
+[data-theme=dark] .dock .trash svg{stroke:#C7D1D3;fill:rgba(255,255,255,.08)}
+.dock-label{position:absolute;top:861px;left:0;right:0;text-align:center;font-size:11px;color:rgba(31,42,48,.55)}
+[data-theme=dark] .dock-label{color:rgba(228,233,231,.35)}
+
+/* Toast */
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 11px;border-radius:20px;background:#3D4B55;color:#F2F3EF;font-weight:500;box-shadow:0 10px 26px rgba(31,42,48,.3);pointer-events:none;white-space:nowrap}
+[data-theme=dark] .toast{background:#3A4850}
+.toast i{width:20px;height:20px;border-radius:50%;background:#E6D39C;display:grid;place-items:center;flex:none}
+.toast i svg{width:11px;height:11px;stroke:#4E3F14;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* The carrier */
+.fx{position:absolute;left:0;top:0;z-index:50;pointer-events:none;will-change:transform}.fx>div{will-change:transform}
+.flyer{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:650;font-size:14px;will-change:transform,opacity}
+
+/* Small screens */
+.narrow{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:var(--ground)}
+.narrow .card{max-width:360px}
+.narrow img{width:64px;height:64px;margin-bottom:18px}
+.narrow h2{font-size:22px;font-weight:650;line-height:1.25;margin-bottom:8px}
+.narrow p{font-size:15px;line-height:1.5;color:var(--mute)}
+.narrow .acts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.narrow .btn{height:44px;justify-content:center;font-size:15px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.narrow .btn.primary{color:#fff}
+@media (max-width:899px){
+  .dstrip{padding:8px 14px;gap:6px 10px}
+  .dstrip .msg{order:5;flex-basis:100%;font-size:12px}
+  .dstrip a.back{display:none}
+  .sbtn{height:26px;padding:0 9px;font-size:12px}
+  .dstrip .msg:before{display:none}
+}
+
+/* Reduced motion: fades only */
+.rm .sheet{transition:opacity .2s,visibility 0s linear .2s;transform:none;opacity:0}.rm .sheet.on{opacity:1;transition:opacity .2s,visibility 0s}
+.rm .bar{transition:opacity .2s;transform:none}.rm .bar:not(.on){opacity:0}
+.rm .btn:active,.rm .sbtn:active,.rm .cbx input:active{transform:none}
+.rm .row.sel .ic{transform:none}
+</style>
+</head>
+<body>
+
+<header class="dstrip" aria-label="About this demo">
+  <a class="mk" href="../index.html"><img src="data:image/png;base64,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" alt="" width="22" height="22">Crateloft</a>
+  <span class="msg">Demo with sample apps. Nothing on your computer is touched.</span>
+  <span class="sp"></span>
+  <button class="sbtn" id="tMotion" aria-pressed="false">Motion: full</button>
+  <button class="sbtn" id="tDark" aria-pressed="false">Dark</button>
+  <button class="sbtn" id="tReset">Reset</button>
+  <a class="back" href="../index.html">Back to Crateloft</a>
+</header>
+
+<div id="holder">
+<div id="stage">
+<div class="win" id="win">
+  <aside class="side">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <nav class="nav" aria-label="Sections">
+      <button data-nav="apps" id="navApps"><svg viewBox="0 0 16 16" id="appsIcon"><rect x="2" y="2" width="5" height="5" rx="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.5"/></svg>Apps<span class="n" id="nApps"></span></button>
+      <button data-nav="offloaded" id="navOff"><svg viewBox="0 0 16 16" id="boxIcon"><path d="M2.5 6h11v7.5h-11z"/><path d="M1.8 3h12.4v3H1.8zM6.5 8.8h3"/></svg>Offloaded<span class="n tag" id="nOff"></span></button>
+      <button data-nav="history" id="navHist"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.6V8l2.4 1.5"/></svg>History</button>
+    </nav>
+
+    <section class="coach" id="coach" aria-label="Tips" hidden>
+      <button class="x" id="coachX" aria-label="Hide tips"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button>
+      <h3>Try this first</h3>
+      <ol>
+        <li data-c="sel"><i>1<svg viewBox="0 0 10 10"><path d="M1.8 5.2 4 7.3l4.2-4.6"/></svg></i><span>Press Select them in the band above the list.</span></li>
+        <li data-c="off"><i>2<svg viewBox="0 0 10 10"><path d="M1.8 5.2 4 7.3l4.2-4.6"/></svg></i><span>Choose Offload… and look over what gets packed.</span></li>
+        <li data-c="back"><i>3<svg viewBox="0 0 10 10"><path d="M1.8 5.2 4 7.3l4.2-4.6"/></svg></i><span>On the done screen, press Restore them.</span></li>
+      </ol>
+      <p class="next" id="coachNext" hidden>Next, try Uninstall… and then Put back from History.</p>
+    </section>
+    <button class="tips-again" id="tipsAgain" hidden>Show tips</button>
+
+    <div class="bottom">
+      <div class="cap">This Mac</div>
+      <div class="store"><b id="free"></b>free of 245 GB<div class="meter"><i id="meter"></i></div><div class="tn" id="trashNote" hidden></div></div>
+      <div class="cap">Offload to</div>
+      <div class="store pick"><div><b>This Mac</b><span id="offInv"></span></div><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 4.8 6 2.5l2.5 2.3M3.5 7.2 6 9.5l2.5-2.3"/></svg></div>
+    </div>
+  </aside>
+
+  <section class="main" id="main">
+    <!-- Apps -->
+    <div class="view" id="vApps">
+      <div class="top"><div><h1>Apps</h1><div class="sub" id="appsSub"></div></div>
+        <div class="end"><label class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><input id="q" placeholder="Search apps" aria-label="Search apps" autocomplete="off"></label></div></div>
+      <div class="tagban" id="ban"><svg class="tagi" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3.5h7.2l6.8 6.8-6.7 6.7L3.5 10.2z"/><circle cx="7" cy="7.4" r="1.4"/></svg><div><strong id="banT"></strong><span id="banS"></span></div><button class="btn" id="banB"></button></div>
+      <div class="chips" role="toolbar" aria-label="Filters" id="chips"></div>
+      <div class="thead cols-apps" role="row">
+        <span></span>
+        <button data-sort="name">App<svg viewBox="0 0 10 10"><path d="M2 6.5 5 3.5l3 3"/></svg></button>
+        <button data-sort="src">Came from<svg viewBox="0 0 10 10"><path d="M2 6.5 5 3.5l3 3"/></svg></button>
+        <button data-sort="days">Last opened<svg viewBox="0 0 10 10"><path d="M2 6.5 5 3.5l3 3"/></svg></button>
+        <span></span>
+        <button class="r" data-sort="size">Size<svg viewBox="0 0 10 10"><path d="M2 6.5 5 3.5l3 3"/></svg></button>
+      </div>
+      <div class="list pickable" id="list" role="grid" aria-label="Installed apps"></div>
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <!-- Offloaded -->
+    <div class="view" id="vOff" hidden>
+      <div class="top"><div><h1>Offloaded</h1><div class="sub" id="offSub"></div></div><div class="end"><button class="btn" data-finder>Show archives in Finder</button></div></div>
+      <div class="askband" id="askband" hidden></div>
+      <div class="thead cols-off" role="row"><span>App</span><span>Storage tag</span><span>Offloaded</span><span>Kept on</span><span class="r">Packed</span><span></span></div>
+      <div class="list" id="offList"></div>
+    </div>
+
+    <!-- History -->
+    <div class="view" id="vHist" hidden>
+      <div class="top"><div><h1>History</h1><div class="sub">Uninstalls can be put back while their files are still in the Trash.</div></div></div>
+      <div class="thead cols-hist" role="row"><span>What happened</span><span>When</span><span>Where it is now</span><span class="r">Size</span><span></span></div>
+      <div class="list" id="histList"></div>
+    </div>
+
+    <!-- History entry -->
+    <div class="view" id="vEntry" hidden>
+      <div class="top"><div><button class="crumb" id="crumb"><svg viewBox="0 0 10 10"><path d="M6.5 2 3.5 5l3 3"/></svg>History</button><h1 id="eT"></h1><div class="sub" id="eS"></div></div><div class="end" id="eEnd"></div></div>
+      <div class="thead cols-entry" role="row"><span></span><span>App</span><span>Came from</span><span>Where it is now</span><span>Files</span><span class="r">Size</span></div>
+      <div class="list pickable" id="eList"></div>
+      <div class="bar" id="eBar"></div>
+    </div>
+
+    <!-- Done -->
+    <div class="done" id="vDone" hidden><div class="mid"><div><div class="fig" id="dFig"></div><p id="dTxt"></p><div class="acts" id="dActs"></div></div></div>
+      <div class="lowband" id="lowband" hidden><svg class="tagi" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3.5h7.2l6.8 6.8-6.7 6.7L3.5 10.2z"/><circle cx="7" cy="7.4" r="1.4"/></svg><span>This Mac is low on space. Archives on an external drive free the whole size of each app.</span><button class="btn" data-drive>Choose a drive…</button></div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+      <div class="hd"><h2 id="shT"></h2><p id="shP"></p></div>
+      <div class="body"><div class="picks" id="picks" aria-label="Apps in this batch"></div><div class="files" id="files"></div></div>
+      <div class="ft"><span class="sum" id="shSum"></span><button class="btn" id="shCancel">Cancel</button><button class="btn primary" id="shGo"></button></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden><i><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6l4.5-5"/></svg></i><span id="toastT"></span></div>
+  </section>
+</div>
+
+<div class="dock" aria-hidden="true">
+  <i></i><i></i><span class="me"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAABAoAMABAAAAAEAAABAAAAAAEZRQrAAAAHNaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xMDI0PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjEwMjQ8L2V4aWY6UGl4ZWxZRGltZW5zaW9uPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4Kwe07qQAADT1JREFUeAHtWluMZEUZ/k+fvk3P9NxnFneXveAC67oBkkXNrpiQAPKgEImBBwPCgy/G+EJMSAyR8KQkiM/6hvEWiDHBmHAzakwwBlAiBgE37MywO7ed6ZntmenpPn3z+6pOdZ/uc+r09LgLG52aOZeq+uuv7//qr7/qnNMie2mPgT0G9hjYY+D/lwFnt6afOnUqNXboxDEn2bzecRKTTkMSu9XVdztXpNmURrPprDRrjX+vzb1z9s0336z2rQcN+ibgjnvv3ZfMjj3suu4DaH/CSbgDjtO3mt1gDbVpgoVmo74NM96p12vP1cprz/7+hReWQoIxBX0hv/O+B7+eyqSfdJPJI81GQxo4roaUSCTEwVGv1WaqFe+JV3/zs5/uFNcOCbg9eddXDz6VSmcepeKrxfBuI0kEU9WrPPPKr88/JvLHWrdMdx6zqWdy7rzvtqcz2eyjNLzZDIx6E20Nhbxnupx5o4t6g31Z8pgQjA2SSqVPHz6Wy3/w7j9epmhc6knA7ffc/0hmIPeDRr2uMMQp6123AytaDPbWZpPg9HRTydMHjx6bmXn/nbdsciyPJeCmz91+cGR84ueI8sMq4KBBr0GhUsoYh+jOm/am/nLmg7oYmDElbh3Mjz+/dGGmSBxRKXbpGp+afsRNpg7q0QdkRt3AX1TelCkK6I9+G5PXRNJ8v2639Ua3ae9fqZ+6iZnYaUOU4abMSsDk5GTeTafvV/OeKomXfxq3PW9kjfyVykMvNgJtTKafwJXYaQNtQXFkshJw7Y0nb0w4clxF/JbV0NG6VxZe8bxe65tSrzekWmuKV22og7gyKUfDaQRHpX1PGcyE47Ql0noUJm0V2YH8DdjkpBuNelsEunsGATMR2aofeR83R9XYw/1VynVkIJOQ4VxSxvNJmRxNytRISiZHkB9KytxyRZ7706pUATO0H4OuBGygLUDzBiF1JysB2FhMKmEa4Sc6nNOkhdqy6LyR9qU62qMOqyiLMDjKhZlx4IfppCODWRg6mJKJYW3kFIydGE7J6KAruawLmQQM0t2TJB63oP7Pb1+Sc4tVSYIsrR0XlfRotGwxxYGrlQDs81z6lw4q7RY0Wid9DefbtWyrDWUZR8PxDXVldMiVSRo6mlLHBEZ3eDApOYx2CoZyNNFcewMs5X2tjlPAIak1CZ0k7Ox8RVx/I8RynSBPDLTFkqwESL3poDlg89yVWOSTrWRwagAkR4TFLrrLpBIyNODKGNx0Ai47TUNxHQfYfM6VgbSrRqxlqO8RNJRzfccJCqbhKU12HoFWaYItNn12AqiOaHh0JQOSLpdNJyQPQ838nB5N6/mZTykCWM9RIjPcRBKnit649mVoF4ZWFmCmx9LwGHpJFNZwWastbqwEwG2U8d06mR/IOPLlU2Ny7VRGRjDCQ5ifGRjq0lDUayPZXE8BT41OsNvd3dNbEjhxKvEe/0hNmV8pKw/sxqqr1RRQt1EnKwE6WJG9TgartYZ8/uSI3P2Zcal42u1pKPYdODplozrceRl0wWVocDKVVMvgdqUuxVJVCpc8WV4ry1KhIotrnswu1RA3UiGs7CtyCgdA2AnQrUNuRWMrXk25rwpKAWX93qrR9EeVI0r6qmCy0UQQSWQkkRqSwkZdXnzl77K87snaRk02t+tSwasPrPDwAkwvF0ETBClTI/hXXgFntqUYAvjkp6NvsDGBkvnaDgMV3dSBy/IBRT9JYimFEqwJUixXZa2E0dz0ZKFYlvliRc6vl+Rrd3xFzpz8rCTTWWmsFOSv7/1FxY2km5SEm5IslkwmQxqjtTJUlXadrBVaLoYA4z6dtHKar23WpOzVMe/VSqk0EYx6AMENVyNCZLCrYIeyuVGVbG5EUtlRGDUqs2ub8pNXX5W1cl22qtjd0QC0czCa9IByOieHDh2Gl6FdNiNTEyNSWC+qua9ha0zGtk6EWsKc9RSwu4CVAOw8yUBoCtDQ4lYNrunJdfuH9NYUcaGC+bnB+VnEiBbKsggvWV6ryArm68VCSb7z7W/KF249DZdNSW15Qc797g8gyBEX6z5JNYlesrC+jqU0JVUEz8GhvORyQ3JhsSDJpHZ1I8ug66rNjymJuMIGZUtEFYusBLCSU0BNTGYIklTjWkPA+8XL5+XmT+bhBVj3MeSFYlXPT0wNGsb5OToyKJPjebn+0IiMDaxLqjYn9UpDxhNbcs+JfbLtea03qVTNVIMHTCVWZXX+b+qeb3lOf3pYPjE8DmPb+xmSNrdUwoENEElQCnyAWpU6KxsC+e7bGAL4AkT/aU1+U/ThwlU/wNZzo7Qmj3/jlFwzNabKGJAIhl5CptTFb1atVaR88Q1Vl0PZY3fdpGT86o5LHc8flVXKOlyM5IE7r4WXHO6QYVxZWb0k3/vxG3LhoqdJUBKKiZasngJd28dWbQ8PYGSxMUhw1x0YlmNHpuFibddUS76ZnIGOnEQKGyLQgnZcxzthakHuJlV/TlItfaY5dSq9poDXBrbAY3nZhx3m7GIZOvmQEJEisASlrB6gQgBRGgUcVoUaJ3XfgOFYsgzoSJOCXelmVQTFVUT8kDjUTwxnsaQlWl12tg7nGGTrfNhQ7ylBgMHa8j0SyiXTnqwE6IcO7UCqeUs5crhn1uYdtu5SmCK/evE9eem1c9i4tOcz5asILHefOSoPfelT4iGo7jQRQxiLGilfBe7tMyAuCOp9gNIegUYZr/oJzvQIwUAR3fjogRE5eWxSTQPTkmroSawLuXqgffhWe6XGosCERPQg2Qm1ewBUtZhVSHlCJ+wHU0D7RnSnIRR+QQ3r0Zmb96sj4Fuq1oRMyvSXqMnXRsCGVd4o74jHGEsArVXNlV6tiGdHMaO56A8slzltYAunr8DvqV91Pj6gorFsjZPWvTONVgJUbFGGKrVaeQss+2On8Xgpw0BpRjdeOlxLE9yEq1aOcK1fQhjqaINp32mctMWWrAQwdtIAZWhwuKhd5Qkv2FW4CxqfGz6A7e8A1unOoBeWBlkIhEYnFkupVbelVLyA3WMMTIXBx9LC5mtnnuzErANxmtsYu+1EXhHTlrDc8VE2gwenhszNzVlkdDGfDPcfOMjPWhozWHbV8hZkP6yiNfoGo7n6ol3ZkIJYAloeEGrmE6vYjagMFHGDcnFxQZ55+ilEer6mDhvEfjKZjHz38SdkamoaBBif7QWfHWH0IWYbEFu5gWglQM0bZaANhHFWoyr6SqPHxsblwYce9kGGCaARCUyRITz49ALc3YtGx7MFJ2zYfQzw2e3ulHkFVBEUVdsuo9zg4JCcPnNbu9ByV61WMV30F+3eMcNXArvZhw2KHibjUeGOrR5AUSq1joiF8O4u6PLl8rbMzpzrrorNHz5yVL0ejxVSlQRpx2kjxuiNJUDTGm0pme2lXHeCN8fZnFx/w3HT546u+KKDVaHSU1YNknL/aJy9QNoJsHtNT1BGgLN9e3MFX2kzpqivKwmIihh9KaFwjC1WAhr1KkbAw2dmv7VBQqJxj9/j4CEs/hconMd1r4iXIJbR6WUJpk+vWEAMxFlPwBTTTQBr063jNZv9B2RWAiretjjb/OISpM+3HsDVm2EErV6JrnwlEwNnZRs/FKsHTWnj5I+narDFloKtOmUc/PIPyZCqKw21upxLOl9uNPByokuwU9eVyKFz84GEGG04FWLfligYVgLq1WahmYXaTs0tHXwPODtflIWlguy/ZkI9zrYqP4IbGj+PF6XEoD6KWnByFaMtNkg2ApxyeetcNjfgYeuG157hxHd/Hy5uybeefEEOXTOE53gLgnDTy1LCrfPc4qYsrHqSxptZvd6HVTfrDY+2oIbOEAJpJeDS0vmzI6PjZxNu8kR7a9rZAb/IzK9U8E6uBNUh3Z3ClzsHAth/ml+FVNfh/vlmGj/wOEtb0H1fBDRLpVLB8yq/zeZAQDAOBg0BiHQ6jSPceVDsyt3DJvzbNmv84QVtoC3AEAnS8ipVCTcKFy/8sl6rLqpOUNT9x1E3rme07/ZqSDLt4/KU0Qd69zGEsIEYYqcNEOcQdqtWXcSuUeWtrWIuP1ZLZzJfVNLROnTVVXXmtwlHShvFJ5c/nHkJ0Lhe900AGzjFwvL7+dGJKfxI+hblaqo0YO3HnQ9AMbd8BK+USs/Ovvf2D1GGACXWHVusB6AhXae+vrL4en5kYgzf6W8BseAykkxUfLyJo054ldL2s+f+9dYTuOXc9+JQ9SKAbUmCBxJeywwOreCNzQns7tQPD68WHpThKuI3FrY3Ln1/9v1//giYV3HwaSp2tEjYThLlsjgQEsaOj00fuD+dzt4NV7sO27H0bl967qTjeBm+7Gh42K5/4Hnll9aWLzy/sbb2LtrQ7fH5Kd546t4pAUaW+wYSgSM9PbFv8lh6YPCIm3THER9sKwrbXvaEUW/gJWrB296aWV1awTrvLaMTGs2Dcz525FGvUj8EBNuQCP4oh1cazmM3utBs14kGcnryoMGM9Ds2HLIq/beg2d4cvsqP9EISzPGRdrzX2R4Dewz8bzDwH6Io65k8+0lVAAAAAElFTkSuQmCC" alt=""></span><i></i>
+  <span class="sepd"></span>
+  <span class="trash" id="trash"><svg viewBox="0 0 36 36"><path class="paper" d="M12.5 11.5l3-3 3.5 2.5 3-2.5 2.5 3" fill="none"/><path d="M9 11h18l-1.6 19H10.6z"/><path d="M7 11h22M14 11V8h8v3M14.5 15v11M18 15v11M21.5 15v11"/></svg></span>
+</div>
+<div class="dock-label" aria-hidden="true">Sample Dock. Uninstalled apps fly to this Trash.</div>
+</div>
+</div>
+
+<div class="narrow" id="narrow" hidden>
+  <div class="card">
+    <img src="data:image/png;base64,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" alt="">
+    <h2>This demo is a Mac window</h2>
+    <p>It works best on a screen at least 900 pixels wide. On a phone it shrinks to fit, so the text gets small.</p>
+    <div class="acts"><button class="btn primary" id="narrowGo">Continue anyway</button><a class="btn" href="../index.html">Back to Crateloft</a></div>
+  </div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const GB=1e9;
+const fmt=b=>b>=GB*.995?(b/GB).toFixed(1)+'\u00a0GB':Math.max(1,Math.round(b/1e6))+'\u00a0MB';
+const sum=(xs,f)=>xs.reduce((t,x)=>t+(typeof f==='function'?f(x):x[f]),0);
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const pad=t=>'No. '+String(t).padStart(4,'0');
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const QS=new URLSearchParams(location.search);
+const FAST=QS.has('fast')?.15:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pwait=ms=>wait(ms*FAST);
+const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const D=(daysAgo,h=10,m=0)=>{const d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(h,m,0,0);return d.getTime();};
+const dLong=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const dShort=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const tm=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const ago=a=>{if(a.open) return 'Open now'; const d=a.days; return d===0?'Today':d===1?'Yesterday':d<14?d+' days ago':d<60?Math.round(d/7)+' weeks ago':d<365?Math.round(d/30)+' months ago':'Over a year ago';};
+const unusedApp=a=>a.days>=90&&!a.apple&&!a.open;
+const CHECK='<svg viewBox="0 0 14 14"><path d="M3 7.4 5.8 10 11 4.2"/></svg>';
+const WARN='<svg viewBox="0 0 16 16"><path d="M8 2.2 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 8 8"><path d="M2.5 1 5.5 4l-3 3"/></svg>';
+const ELL='<svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg>';
+const CB=(checked,dis,label)=>`<span class="cbx"><input type="checkbox" ${checked?'checked':''} ${dis?'disabled':''} aria-label="${label}"><svg viewBox="0 0 18 18"><path d="M4.5 9.3 7.6 12l5.9-6.5"/></svg></span>`;
+const IC=(a,cls='')=>`<div class="ic ${cls}" style="background:${a.color}">${ini(a.name)}</div>`;
+
+/* ---------- sample data: invented apps only ---------- */
+const A=(id,name,ver,src,days,gb,color,x={})=>({id,name,ver,src,days,size:gb*GB,color,...x});
+function seed(){
+  const wren=A('wren','Wren Reader','3.2','App Store',70,1.4,'#7A5C8E');
+  const cobaltOld=A('cobalt','Cobalt Sketch','5.1','Download',40,.68,'#2F5D8C');
+  const kestrel=A('kestrel','Kestrel Audio','2.0','Download',120,7.9,'#9A6B3F');
+  const pebble=A('pebble','Pebble Timer','2.2','App Store',150,.12,'#8E6B3A');
+  const sundial=A('sundial','Sundial','6.0.1','Download',200,.38,'#4E7A6A');
+  const marrow=A('marrow','Marrow','1.9','Homebrew',260,.51,'#9A4F4F');
+  return {
+    apps:[
+      A('basil','Basil Notes','3.4.1','Download',0,.64,'#5E8C61'),
+      A('halftone','Halftone','2.9','App Store',240,3.1,'#B5653A'),
+      A('kiln','Kiln','1.12','Homebrew',420,2.4,'#3E6E8E'),
+      A('lumen','Lumen Draw','5.0.2','Download',1,1.2,'#C49A2C'),
+      A('moss','Moss Mail','12.1','App Store',0,.41,'#8A6A4A',{open:true}),
+      A('parcel','Parcel Studio','4.2','Download',150,4.6,'#B0563F',{admin:true}),
+      A('quarry','Quarry','0.18','Homebrew',3,.82,'#4A5963'),
+      A('tide','Tidewater','7.3','Download',210,2.5,'#2F7F8A',{maybe:true,shared:true}),
+      A('harbor','Harbor VPN','3.8','Download',120,.31,'#3C5B8F',{ext:true,bg:true}),
+      A('clip','Clipwell','2.4','Homebrew',0,.096,'#6B5B8E',{bg:true,open:true}),
+      A('fern','Fernway','1.6','App Store',95,1.8,'#6A7F4B'),
+      A('salt','Saltmarsh','1.4','Download',330,5.3,'#5C6B7A'),
+      A('cobalt','Cobalt Sketch','5.3','Download',6,.7,'#2F5D8C'),
+      A('chalk','Chalkboard','2.1','Apple',30,.12,'#6E7C84',{apple:true}),
+    ],
+    sel:new Set(),
+    offloaded:[
+      {k:'cobalt-40',id:'cobalt',name:'Cobalt Sketch',ver:'5.1',color:cobaltOld.color,tag:40,when:D(22,16,10),on:'This Mac',packed:.42*GB,removed:.68*GB,app:cobaltOld},
+      {k:'wren-38',id:'wren',name:'Wren Reader',ver:'3.2',color:wren.color,tag:38,when:D(35,11,30),on:'This Mac',packed:.9*GB,removed:1.4*GB,app:wren},
+      {k:'kestrel-31',id:'kestrel',name:'Kestrel Audio',ver:'2.0',color:kestrel.color,tag:31,when:D(51,9,15),on:'Backup Drive',away:true,packed:5.6*GB,removed:7.9*GB,app:kestrel},
+    ],
+    history:[
+      {id:'h4',kind:'uninstall',when:D(3,9,52),items:[
+        {app:pebble,removed:pebble.size,files:3,state:'trash'},
+        {app:sundial,removed:sundial.size,files:5,state:'trash'},
+        {app:marrow,removed:marrow.size,files:6,state:'trash'}]},
+      {id:'h3',kind:'offload',when:D(22,16,10),items:[{app:cobaltOld,removed:.68*GB,packed:.42*GB,files:7,tag:40,state:'offloaded'}]},
+      {id:'h2',kind:'offload',when:D(35,11,30),items:[{app:wren,removed:1.4*GB,packed:.9*GB,files:8,tag:38,state:'offloaded'}]},
+      {id:'h1',kind:'offload',when:D(51,9,15),items:[{app:kestrel,removed:7.9*GB,packed:5.6*GB,files:12,tag:31,state:'offloaded'}]},
+      {id:'h0',kind:'uninstall',when:D(64,14,5),items:[
+        {app:A('ember','Ember Type','3.0','Download',300,.22,'#A0573C'),removed:.22*GB,files:4,state:'emptied'},
+        {app:A('loom','Loomwork','11.2','App Store',300,.9,'#55707E'),removed:.9*GB,files:6,state:'emptied'}]},
+    ],
+    free:41.6*GB,cap:245*GB,tagNext:41,
+    filter:'all',q:'',sort:{key:'name',dir:1},view:'apps',busy:false,
+    plan:null,mode:null,focus:null,showPaths:false,last:null,entry:null,picked:new Set(),ask:null,
+    coach:{sel:false,off:false,back:false},
+  };
+}
+let S=seed(), gen=0;
+const app=id=>S.apps.find(a=>a.id===id);
+const canOffload=a=>!a.ext;
+const trash=()=>sum(S.history.filter(h=>h.kind==='uninstall'),h=>sum(h.items.filter(i=>i.state==='trash'),'removed'));
+const reduce=()=>document.body.classList.contains('rm');
+
+/* ---------- what a batch touches ---------- */
+function groups(a,mode){
+  const slug=a.name.replace(/\s+/g,'').toLowerCase(), b='app.'+slug, f=a.size, off=mode==='offload';
+  const g=[
+    {k:'app',l:'The app',s:'',z:f*.62,p:[`/Applications/${a.name}.app`],on:true,lock:true,admin:a.admin},
+    {k:'set',l:'Settings',s:'Preferences and window positions',z:f*.004,p:[`~/Library/Preferences/${b}.plist`,`~/Library/Saved Application State/${b}.savedState`],on:true},
+    {k:'data',l:'Data',s:'Libraries, downloads and files it keeps for itself',z:f*.24,p:[`~/Library/Application Support/${a.name}`,`~/Library/Containers/${b}`],on:true},
+    {k:'cache',l:'Caches and logs',s:off?'Rebuilt when needed, so left out.':'Temporary files',z:f*.11,p:[`~/Library/Caches/${b}`,`~/Library/Logs/${a.name}`],on:!off},
+  ];
+  if(a.bg) g.push({k:'bg',l:'Background items',s:'Starts at login or runs while the app is closed',z:f*.006,p:[`~/Library/LaunchAgents/${b}.agent.plist`],on:true});
+  if(a.admin) g.push({k:'helper',l:'Render helper',s:'Installed outside your user folder',z:f*.003,p:[`/Library/PrivilegedHelperTools/${b}.helper`,`/Library/LaunchDaemons/${b}.helper.plist`],on:true,admin:true});
+  if(a.maybe) g.push({k:'maybe',l:'Tide Shared folder',s:'Matched by name only, so not ticked',z:f*.02,p:['~/Library/Application Support/Tide Shared'],on:false,maybe:true});
+  if(a.shared) g.push({k:'shared',l:'Shared group folder',s:'Left in place unless you tick it',z:f*.03,p:['~/Library/Group Containers/group.tidewater.shared'],on:false,also:'Lumen Draw and 1 more'});
+  return g;
+}
+function stats(a,mode){
+  const gs=S.plan[a.id], on=gs.filter(g=>g.on), z=sum(on,'z'), cache=gs.find(g=>g.k==='cache');
+  const removed=mode==='offload'?z+(cache&&!cache.on?cache.z:0):z;
+  return {removed,packed:mode==='offload'?z*.45:0,files:sum(on,g=>g.p.length)};
+}
+
+/* ---------- sidebar ---------- */
+function side(){
+  $('#nApps').textContent=S.apps.length;
+  const n=S.offloaded.length; $('#nOff').textContent=n; $('#nOff').hidden=!n;
+  $('#free').textContent=fmt(S.free);
+  $('#meter').style.width=((1-S.free/S.cap)*100).toFixed(1)+'%';
+  const t=trash(), tn=$('#trashNote'); tn.hidden=t<1e6; tn.textContent=`${fmt(t)} from uninstalls is still in the Trash. Empty it to free the space.`;
+  $('#trash').classList.toggle('full',t>=1e6);
+  const here=S.offloaded.filter(o=>!o.away);
+  $('#offInv').textContent=here.length?`${plural(here.length,'archive')} · ${fmt(sum(here,'packed'))}`:'No archives yet';
+  $$('.nav button').forEach(b=>b.removeAttribute('aria-current'));
+  const cur={apps:'#navApps',offloaded:'#navOff',history:'#navHist',entry:'#navHist'}[S.view];
+  if(cur) $(cur).setAttribute('aria-current','page');
+}
+function coach(){
+  const off=store.get('crateloft-demo-tips')==='off';
+  $('#coach').hidden=off; $('#tipsAgain').hidden=!off;
+  $$('#coach li').forEach(li=>li.classList.toggle('ok',!!S.coach[li.dataset.c]));
+  $('#coachNext').hidden=!(S.coach.sel&&S.coach.off&&S.coach.back);
+}
+function mark(k){ if(S.coach[k]) return; S.coach[k]=true; coach(); }
+
+/* ---------- apps ---------- */
+const FILTERS=[['all','All'],['unused','Unused 90 days'],['large','Largest'],['bg','Runs in background'],['store','App Store'],['brew','Homebrew']];
+function counts(){ const a=S.apps; return {unused:a.filter(unusedApp).length,bg:a.filter(x=>x.bg).length,store:a.filter(x=>x.src==='App Store').length,brew:a.filter(x=>x.src==='Homebrew').length}; }
+function visible(){
+  const q=S.q.trim().toLowerCase();
+  let v=S.apps.filter(a=>a.name.toLowerCase().includes(q));
+  const f=S.filter;
+  if(f==='unused') v=v.filter(unusedApp);
+  if(f==='bg') v=v.filter(a=>a.bg);
+  if(f==='store') v=v.filter(a=>a.src==='App Store');
+  if(f==='brew') v=v.filter(a=>a.src==='Homebrew');
+  const {key,dir}=f==='large'?{key:'size',dir:-1}:S.sort;
+  const val=a=>key==='days'?(a.open?-1:a.days):a[key];
+  return v.sort((x,y)=>{const p=val(x),q2=val(y); const c=typeof p==='string'?p.localeCompare(q2):p-q2; return (c||x.name.localeCompare(y.name))*(c?dir:1);});
+}
+function midCell(a){
+  const st=a.status;
+  if(st) return st.done?`<span class="status ok">${CHECK}${st.label}</span>`:`<span class="status"><span>${st.label}</span>${st.pct!=null?`<span class="pb"><i style="width:${st.pct}%"></i></span>`:''}</span>`;
+  return a.apple?'<span class="mute">Part of macOS</span>':a.ext?'<span class="badge">Network extension</span>':a.bg?'<span class="badge">Runs in background</span>':'';
+}
+function rowHTML(a){
+  const sel=S.sel.has(a.id);
+  return `<div class="row cols-apps ${sel?'sel':''} ${a.apple?'locked':''}" data-id="${a.id}" role="row" tabindex="0" aria-selected="${sel}">
+    ${CB(sel,a.apple||S.busy,'Select '+a.name)}
+    <div class="app">${IC(a)}<div style="min-width:0"><div class="nm">${a.name}</div><div class="vr">${a.ver}</div></div></div>
+    <div class="mute">${a.src}</div>
+    <div class="${unusedApp(a)?'old':'mute'}">${ago(a)}</div>
+    <div class="mid">${midCell(a)}</div>
+    <div class="r">${fmt(a.size)}</div></div>`;
+}
+function renderApps(){
+  const v=visible(), c=counts();
+  $('#list').innerHTML=v.length?v.map(rowHTML).join(''):`<div class="empty"><strong>No apps match "${S.q.replace(/[<>&"]/g,'')}"</strong>Search looks at app names. Clear the search to see all ${S.apps.length} apps.</div>`;
+  $('#appsSub').textContent=`${plural(S.apps.length,'app')} · ${fmt(sum(S.apps,'size'))} with their data`;
+  banner();
+  $('#chips').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.filter===k}">${l}${c[k]!=null?`<span class="c">${c[k]}</span>`:''}</button>`).join('');
+  $$('.thead [data-sort]').forEach(b=>{const on=S.filter!=='large'&&S.sort.key===b.dataset.sort; on?b.setAttribute('aria-sort',S.sort.dir>0?'ascending':'descending'):b.removeAttribute('aria-sort');});
+  bar();
+}
+function banner(){
+  const u=S.apps.filter(unusedApp), z=sum(u,'size'), all=u.length&&u.every(a=>S.sel.has(a.id));
+  $('#ban').hidden=!u.length; if(!u.length) return;
+  $('#banT').textContent=u.length===1?"1 app hasn't been opened in 90 days":`${u.length} apps haven't been opened in 90 days`;
+  $('#banS').textContent=u.length===1?`It takes ${fmt(z)}, data included.`:`Together they take ${fmt(z)}, data included.`;
+  $('#banB').textContent=all?'Clear selection':'Select them';
+}
+function bar(){
+  const el=$('#bar'); if(S.busy) return;
+  const sel=[...S.sel].map(app).filter(Boolean);
+  el.classList.toggle('on',sel.length>0);
+  if(!sel.length) return;
+  el.innerHTML=`<div class="sum">${plural(sel.length,'app')} <span>· ${fmt(sum(sel,'size'))}, data included</span></div>
+   <span class="gap"></span><button class="btn quiet" id="clr">Clear</button><button class="btn" id="bUn">Uninstall…</button><button class="btn primary" id="bOff">Offload…</button>`;
+}
+function toggle(id,on){
+  const a=app(id); if(!a||a.apple||S.busy) return;
+  on??=!S.sel.has(id); on?S.sel.add(id):S.sel.delete(id);
+  const r=$(`#list .row[data-id="${id}"]`); if(r){r.classList.toggle('sel',on); r.setAttribute('aria-selected',on); r.querySelector('input').checked=on;}
+  banner(); bar();
+}
+
+/* ---------- views ---------- */
+const VIEWS={apps:'#vApps',offloaded:'#vOff',history:'#vHist',entry:'#vEntry',done:'#vDone'};
+function show(view){
+  S.view=view; closeMenus();
+  for(const [k,s] of Object.entries(VIEWS)) $(s).hidden=k!==view;
+  if(view==='apps') renderApps(); if(view==='offloaded') renderOff(); if(view==='history') renderHist(); if(view==='entry') renderEntry();
+  side();
+}
+const curEl=()=>Object.values(VIEWS).map(s=>$(s)).find(e=>!e.hidden);
+let sceneQ=Promise.resolve();
+function scene(view,opts){ sceneQ=sceneQ.then(()=>doScene(view,opts||{})).catch(e=>console.error(e)); return sceneQ; }
+async function doScene(view,{dir=1}={}){
+  {
+    const from=curEl();
+    if(reduce()||!from){ if(from) await from.animate([{opacity:1},{opacity:0}],{duration:160}).finished; show(view); curEl().animate([{opacity:0},{opacity:1}],{duration:200}); return; }
+    await from.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-8*dir}px)`}],{duration:260,easing:'cubic-bezier(.32,0,.67,0)'}).finished;
+    show(view);
+    await curEl().animate([{opacity:0,transform:`translateY(${14*dir}px)`},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.33,1,.68,1)'}).finished;
+  }
+}
+
+/* ---------- review sheet ---------- */
+function openSheet(mode){
+  const sel=[...S.sel].map(app).filter(Boolean); if(!sel.length) return;
+  S.mode=mode; S.plan={}; sel.forEach(a=>S.plan[a.id]=groups(a,mode));
+  S.focus=(sel.find(a=>mode==='uninstall'||canOffload(a))||sel[0]).id;
+  const ok=sel.filter(a=>mode==='uninstall'||canOffload(a)), n=ok.length;
+  $('#shT').textContent=(mode==='offload'?'Offload ':'Uninstall ')+plural(n,'app');
+  $('#shP').textContent=mode==='offload'?'Each app and its data are packed into an encrypted archive on this Mac, then removed from this Mac. Restore puts every file back where it was.':"The apps and the files they keep go to the Trash. You can put them back from History while they're still there.";
+  $('#shGo').textContent=mode==='offload'?'Offload '+plural(n,'app'):`Move ${plural(n,'app')} to the Trash`;
+  $('#shGo').disabled=!n;
+  renderSheet(); renderPicks();
+  $('#scrim').classList.add('on'); const sh=$('#sheet'); sh.classList.add('on'); sh.setAttribute('aria-hidden','false');
+  setTimeout(()=>{ if(sh.classList.contains('on')) $('#shGo').focus({preventScroll:true}); },reduce()?200:380);
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); const sh=$('#sheet'); if(!sh.classList.contains('on')) return; sh.classList.remove('on'); sh.setAttribute('aria-hidden','true'); }
+const sheetOpen=()=>$('#sheet').classList.contains('on');
+function warnings(a,m){
+  const w=[];
+  if(m==='offload'&&!canOffload(a)) w.push([`${a.name} can't be offloaded`,"It adds a network extension to macOS, which can't be packed safely. You can uninstall it instead."]);
+  if(m==='uninstall'&&a.ext) w.push([`${a.name} has its own uninstaller`,'Crateloft runs it, so the parts it added to macOS come out cleanly.']);
+  if(a.admin) w.push(['macOS will ask for your password',`${a.name} keeps files only an admin can move. macOS asks once for the whole batch.`]);
+  if(a.open) w.push([`${a.name} is open`,"Crateloft quits it first. If it doesn't quit within 10 seconds, Crateloft asks before forcing it."]);
+  return w;
+}
+function pickNote(a,m){
+  if(m==='offload'&&!canOffload(a)) return "Can't be offloaded";
+  if(a.admin) return 'Asks for your password';
+  if(m==='uninstall'&&a.ext) return 'Runs its own uninstaller';
+  if(a.open) return fmt(stats(a,m).removed)+' · Quits first';
+  return fmt(stats(a,m).removed);
+}
+function renderPicks(){
+  const sel=[...S.sel].map(app).filter(Boolean), m=S.mode;
+  $('#picks').innerHTML=sel.map(a=>`<button class="pk ${m==='offload'&&!canOffload(a)?'bad':''}" data-p="${a.id}" aria-current="${S.focus===a.id}">${IC(a)}<div><b>${a.name}</b><small>${pickNote(a,m)}</small></div></button>`).join('');
+}
+function renderSheet(){
+  const sel=[...S.sel].map(app).filter(Boolean), m=S.mode, a=app(S.focus), gs=S.plan[a.id], bad=m==='offload'&&!canOffload(a);
+  const nOn=gs.filter(g=>g.on).length;
+  let h=warnings(a,m).map(([t,d])=>`<div class="note">${WARN}<div><b>${t}</b><span>${d}</span></div></div>`).join('');
+  if(bad) h+=`<p class="nofiles">${a.name} stays as it is. The other apps in this batch are offloaded.</p>`;
+  else {
+    h+=`<div class="ticked"><span>${nOn} of ${gs.length} ticked</span>${nOn<gs.length?'<button class="btn" id="selAll">Select all</button>':''}</div>`;
+    h+=gs.map((g,i)=>`<div class="grp ${g.on?'':'off'}" data-g="${i}">${CB(g.on,g.lock,'Include '+g.l)}<div><div class="gl">${g.l}${g.admin?'<span class="badge">Needs admin</span>':''}${g.maybe?'<span class="badge">Might belong to this app</span>':''}</div>${g.s?`<div class="gs">${g.s}</div>`:g.k==='app'?'<div class="gs">1 item</div>':''}${g.also?`<div class="also">Also used by ${g.also}</div>`:''}</div><div class="gz">${fmt(g.z)}</div><div class="paths">${g.p.join('<br>')}</div></div>`).join('');
+    h+=`<label class="toggle"><input type="checkbox" id="det" ${S.showPaths?'checked':''}>Show file locations</label>`;
+  }
+  const f=$('#files'); f.innerHTML=h; f.classList.toggle('details',S.showPaths);
+  const ok=sel.filter(x=>m==='uninstall'||canOffload(x)), st=ok.map(x=>stats(x,m));
+  const removed=sum(st,'removed'), packed=sum(st,'packed'), files=sum(st,'files');
+  $('#shSum').textContent=!ok.length?'Nothing in this batch can be offloaded.':m==='offload'?`Frees ${fmt(removed-packed)} now. Archives take about ${fmt(packed)}.`:`${fmt(removed)} and ${files} items go to the Trash.`;
+}
+
+/* ---------- motion helpers ---------- */
+const OUT='cubic-bezier(.33,1,.68,1)', MOVE='cubic-bezier(.65,0,.35,1)';
+function fly(fromEl,toEl,{color,label,delay=0,back=false,clip=null,onLand}={}){
+  if(!fromEl||!toEl) return Promise.resolve();
+  const st=$('#stage'), sr=st.getBoundingClientRect(), k=sr.width/1440;
+  const loc=r=>({x:(r.left-sr.left+r.width/2)/k-16,y:(r.top-sr.top+r.height/2)/k-16});
+  const F=loc(fromEl.getBoundingClientRect()), T=loc(toEl.getBoundingClientRect());
+  let fromEdge=false,toEdge=false;
+  if(clip){const c=clip.getBoundingClientRect(), top=(c.top-sr.top)/k, bot=(c.bottom-sr.top)/k-32, P=back?T:F;
+    if(P.y<top){P.y=top;back?toEdge=true:fromEdge=true;} if(P.y>bot){P.y=bot;back?toEdge=true:fromEdge=true;}}
+  const ox=document.createElement('div'), oy=document.createElement('div'), el=document.createElement('div');
+  ox.className='fx'; el.className='flyer'; el.style.background=color; el.textContent=label;
+  oy.appendChild(el); ox.appendChild(oy); st.appendChild(ox);
+  const dist=Math.hypot(T.x-F.x,T.y-F.y), dur=Math.round(Math.max(480,Math.min(700,400+dist*.16))), down=T.y>F.y;
+  const opt={duration:dur,delay,fill:'both'};
+  const ax=ox.animate([{transform:`translateX(${F.x}px)`},{transform:`translateX(${T.x}px)`}],{...opt,easing:down?OUT:MOVE});
+  oy.animate([{transform:`translateY(${F.y}px)`},{transform:`translateY(${T.y}px)`}],{...opt,easing:down?'cubic-bezier(.5,.05,.75,.4)':OUT});
+  const R='0 1px 2px rgba(31,42,48,.18)', L='0 10px 22px rgba(31,42,48,.28)', tot=dur+120, a=100/tot, b=dur/tot;
+  const kf=back?[
+    {offset:0,transform:'scale(.55)',opacity:0,boxShadow:R,easing:OUT},
+    {offset:a,transform:'scale(.8)',opacity:1,boxShadow:L},
+    {offset:b,transform:'scale(1.06)',opacity:1,boxShadow:L,easing:OUT},
+    {offset:1,transform:'scale(1)',opacity:toEdge?0:1,boxShadow:R}]:[
+    {offset:0,transform:'scale(1)',opacity:fromEdge?0:1,boxShadow:R,easing:OUT},
+    {offset:a,transform:'scale(1.08)',opacity:1,boxShadow:L},
+    {offset:b,transform:'scale(.62)',opacity:1,boxShadow:L,easing:'cubic-bezier(.32,0,.67,0)'},
+    {offset:1,transform:'scale(.38)',opacity:0,boxShadow:R}];
+  const sc=el.animate(kf,{duration:tot,delay,fill:'both'});
+  if(!back) setTimeout(()=>{fromEl.style.visibility='hidden';},delay);
+  ax.finished.then(()=>onLand&&onLand());
+  return sc.finished.then(()=>ox.remove());
+}
+function bump(el){ if(!el||reduce()||el._b) return; el._b=1; el.animate([{transform:'scale(1)'},{transform:'scale(1.22)',offset:.4},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.34,1.4,.64,1)'}).finished.then(()=>el._b=0); }
+function tick(el,text){ text=String(text); if(!el||el.textContent===text) return; el.textContent=text; if(el.id==='nOff') el.hidden=text==='0'; el.animate(reduce()?[{opacity:.2},{opacity:1}]:[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:reduce()?180:160,easing:OUT}); }
+function leaveRows(rows){
+  return Promise.all(rows.filter(Boolean).map(r=>{r.style.overflow='hidden';
+    return r.animate(reduce()?[{opacity:1},{opacity:0}]:[{height:r.offsetHeight+'px',opacity:1},{height:'0px',opacity:0,borderBottomWidth:'0px'}],{duration:reduce()?180:300,easing:MOVE,fill:'forwards'}).finished;}));
+}
+function flipRows(container,mutate){
+  const before=new Map([...container.querySelectorAll('.row')].map(r=>[r.dataset.id,r.getBoundingClientRect().top]));
+  mutate();
+  container.querySelectorAll('.row').forEach(r=>{const b=before.get(r.dataset.id);
+    if(b==null){r.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});return;}
+    if(reduce()) return;
+    const d=b-r.getBoundingClientRect().top; if(d) r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:340,easing:MOVE});});
+}
+let toastTimer=0;
+function toast(text){
+  const t=$('#toast'); $('#toastT').textContent=text; clearTimeout(toastTimer);
+  const was=!t.hidden; t.hidden=false;
+  if(!was) t.animate(reduce()?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translate(-50%,8px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:reduce()?200:300,easing:OUT});
+  toastTimer=setTimeout(async()=>{ await t.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).finished; t.hidden=true; t.getAnimations().forEach(a=>a.cancel()); },2600);
+}
+
+/* ---------- running a batch ---------- */
+async function run(){
+  const g0=gen, m=S.mode, items=[...S.sel].map(app).filter(a=>a&&(m==='uninstall'||canOffload(a)));
+  const skipped=[...S.sel].map(app).filter(a=>a&&!items.includes(a));
+  if(!items.length) return;
+  const st={}; items.forEach(a=>st[a.id]=stats(a,m));
+  closeSheet(); S.busy=true; S.filter='all'; S.q=''; $('#q').value='';
+  items.forEach(a=>a.status={label:'Waiting'}); renderApps();
+  const total=sum(items,a=>st[a.id].removed); let doneB=0;
+  const el=$('#bar'); el.classList.add('on');
+  const verb=m==='offload'?'Offloading':'Uninstalling';
+  el.innerHTML=`<div class="prog"><div class="sum">${verb} ${plural(items.length,'app')}</div><div class="pl" id="pL"></div><div class="pb"><i id="pB"></i></div></div><span class="gap"></span><button class="btn" id="pStop">Stop after this app</button>`;
+  let stop=false; $('#pStop').onclick=()=>{stop=true;$('#pStop').disabled=true;$('#pStop').textContent='Stopping after this app';};
+  const rowOf=a=>$(`#list .row[data-id="${a.id}"]`);
+  const setRow=a=>{const c=rowOf(a)?.querySelector('.mid'); if(c) c.innerHTML=midCell(a);};
+  const target=m==='offload'?$('#boxIcon'):$('#trash');
+  const finished=[], flights=[]; let landed=S.offloaded.length;
+  for(const [i,a] of items.entries()){
+    if(stop||g0!==gen) break;
+    rowOf(a)?.scrollIntoView({block:'nearest',behavior:reduce()?'auto':'smooth'});
+    $('#pL').textContent=`${i+1} of ${items.length} · ${fmt(doneB)} of ${fmt(total)}`;
+    if(a.open){a.status={label:'Quitting '+a.name+'…'};setRow(a);await pwait(600);}
+    if(a.admin){a.status={label:'Using your password'};setRow(a);await pwait(500);}
+    const z=st[a.id].removed, dur=FAST*(m==='offload'?Math.min(2000,700+z/GB*240):Math.min(900,380+z/GB*90)), t0=performance.now();
+    await new Promise(res=>{const step=t=>{const u=Math.min(1,(t-t0)/dur), pct=Math.round(u*100);
+      a.status={label:m==='offload'?'Packing':'Moving to the Trash',pct};setRow(a);
+      $('#pB').style.width=((doneB+z*u)/total*100)+'%';
+      $('#pL').textContent=`${i+1} of ${items.length} · ${fmt(doneB+z*u)} of ${fmt(total)}`;
+      u<1?requestAnimationFrame(step):res();};requestAnimationFrame(step);});
+    if(m==='offload'){a.status={label:'Checking archive',pct:100};setRow(a);await pwait(380);}
+    doneB+=z; a.status={label:m==='offload'?'Packed':'In the Trash',done:true}; setRow(a); finished.push(a);
+    const ic=rowOf(a)?.querySelector('.ic'), land=()=>{ if(m==='offload') tick($('#nOff'),++landed); bump(target); };
+    if(!reduce()&&ic&&finished.length<=8) flights.push(fly(ic,target,{color:a.color,label:ini(a.name),clip:$('#list'),onLand:land}));
+    else { if(ic) ic.animate([{opacity:1},{opacity:0}],{duration:200,easing:OUT,fill:'forwards'}); land(); }
+  }
+  $('#pB').style.width=(doneB/total*100)+'%';
+  await Promise.all(flights);
+  await wait(reduce()?120:240);
+  if(g0!==gen) return;
+  const ids=new Set(finished.map(a=>a.id)), batch=finished.map(a=>{const c={...a}; delete c.status; return c;}), first=S.tagNext;
+  const when=Date.now();
+  if(m==='offload'){
+    const its=[];
+    batch.forEach(a=>{const s=st[a.id], tag=S.tagNext++;
+      S.offloaded.unshift({k:a.id+'-'+tag,id:a.id,name:a.name,ver:a.ver,color:a.color,tag,when,on:'This Mac',packed:s.packed,removed:s.removed,app:a});
+      its.push({app:a,removed:s.removed,packed:s.packed,files:s.files,tag,state:'offloaded'});
+      S.free+=s.removed-s.packed;});
+    S.history.unshift({id:'h'+when,kind:'offload',when,items:its});
+  }else{
+    S.history.unshift({id:'h'+when,kind:'uninstall',when,items:batch.map(a=>({app:a,removed:st[a.id].removed,files:st[a.id].files,state:'trash'}))});
+  }
+  S.last={mode:m,apps:batch,entry:S.history[0].id,removed:sum(batch,a=>st[a.id].removed),packed:sum(batch,a=>st[a.id].packed),files:sum(batch,a=>st[a.id].files),tags:[first,S.tagNext-1],skipped:skipped.map(a=>a.name),stopped:finished.length<items.length};
+  items.forEach(a=>{delete a.status;});
+  await leaveRows(finished.map(rowOf));
+  if(g0!==gen) return;
+  S.apps=S.apps.filter(a=>!ids.has(a.id)); ids.forEach(id=>S.sel.delete(id));
+  S.busy=false; $('#bar').classList.remove('on'); renderApps(); side();
+  if(m==='offload') mark('off');
+  doneScreen(); await scene('done');
+}
+function doneScreen(){
+  const L=S.last, n=L.apps.length;
+  const extra=(L.skipped.length?` ${L.skipped.join(' and ')} stayed, because ${L.skipped.length>1?"they can't":"it can't"} be offloaded.`:'')+(L.stopped?' You stopped the batch, so the rest stayed as they were.':'');
+  if(L.mode==='offload'){
+    const tags=n>1?`${pad(L.tags[0])} to ${pad(L.tags[1]).slice(4)}`:pad(L.tags[0]);
+    $('#dFig').innerHTML=`${((L.removed-L.packed)/GB).toFixed(1)}<small>GB freed</small>`;
+    $('#dTxt').textContent=`${plural(n,'app')} filed in Offloaded as ${tags}, packed into ${fmt(L.packed)} on This Mac.`+extra;
+    $('#dActs').innerHTML=`<button class="btn" id="dUndo">Restore ${n>1?'them':'it'}</button><button class="btn primary" id="dOk">Done</button>`;
+    $('#lowband').hidden=S.free>=60*GB;
+  }else{
+    $('#dFig').innerHTML=`${(L.removed/GB).toFixed(1)}<small>GB in the Trash</small>`;
+    $('#dTxt').textContent=`${plural(n,'app')} and ${L.files} items went to the Trash. Empty the Trash to free the space.`+extra;
+    $('#dActs').innerHTML=`<button class="btn" id="dUndo">Put back</button><button class="btn primary" id="dOk">Done</button>`;
+    $('#lowband').hidden=true;
+  }
+}
+
+/* ---------- bringing apps back into the list ---------- */
+async function bringBack(list,fromEl,{leave=()=>{}}={}){
+  const g0=gen; S.busy=true;
+  await scene('apps',{dir:-1});
+  if(g0!==gen) return;
+  S.filter='all'; S.q=''; $('#q').value='';
+  const L=$('#list'), sub=$('#appsSub'), before=sub.textContent;
+  let n=S.apps.length;
+  list.forEach(a=>{ if(!app(a.id)) S.apps.push({...a}); });
+  S.busy=false; renderApps(); S.busy=true;
+  const after=sub.textContent; sub.textContent=before; $('#nApps').textContent=n;
+  const rows=list.map(a=>$(`#list .row[data-id="${a.id}"]`)).filter(Boolean);
+  rows.forEach(r=>{r.querySelector('.ic').style.visibility='hidden';});
+  if(rows.length){
+    const lr=L.getBoundingClientRect(), k=lr.height/L.clientHeight||1, hs=rows.map(r=>r.offsetHeight);
+    const tops=rows.map(r=>(r.getBoundingClientRect().top-lr.top)/k+L.scrollTop), first=Math.min(...tops), last=Math.max(...tops)+Math.max(...hs);
+    let to=L.scrollTop; if(last>to+L.clientHeight) to=last-L.clientHeight; if(first<to) to=first;
+    if(reduce()){ L.scrollTop=to; await Promise.all(rows.map(r=>r.animate([{opacity:0},{opacity:1}],{duration:200}).finished)); }
+    else {
+      rows.forEach(r=>{r.style.overflow='hidden'; r.style.height='0px'; r.style.opacity='0';});
+      const from=L.scrollTop, t0=performance.now(), d=340;
+      await new Promise(res=>{const step=t=>{const u=Math.min(1,(t-t0)/d), e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+        rows.forEach((r,i)=>{r.style.height=(hs[i]*e)+'px'; r.style.opacity=e;}); L.scrollTop=from+(to-from)*e;
+        u<1?requestAnimationFrame(step):res();}; requestAnimationFrame(step);});
+      rows.forEach(r=>{r.style.overflow=''; r.style.height=''; r.style.opacity='';});
+    }
+  }
+  if(g0!==gen) return;
+  const gap=list.length>1?Math.max(45,Math.min(70,280/(list.length-1))):0;
+  const land=()=>{tick($('#nApps'),++n); bump($('#appsIcon'));};
+  await Promise.all(rows.map((r,i)=>{const ic=r.querySelector('.ic'), a=app(r.dataset.id);
+    if(reduce()||i>=8){ leave(a,i); ic.style.visibility=''; land(); return ic.animate([{opacity:0},{opacity:1}],{duration:200}).finished; }
+    setTimeout(()=>leave(a,i),i*gap);
+    return fly(fromEl,ic,{color:a.color,label:ini(a.name),delay:i*gap,back:true,clip:L,onLand:land}).then(()=>{ic.style.visibility='';});}));
+  if(g0!==gen) return;
+  if(sub.textContent!==after){ sub.textContent=after; sub.animate([{opacity:.3},{opacity:1}],{duration:reduce()?180:160,easing:OUT}); }
+  S.busy=false; renderApps(); side();
+}
+function histItem(entryId,appId){ const h=S.history.find(x=>x.id===entryId); return h&&h.items.find(i=>i.app.id===appId); }
+function findOffloadItem(o){ for(const h of S.history) if(h.kind==='offload') for(const i of h.items) if(i.app.id===o.id&&i.tag===o.tag) return i; return null; }
+
+/* ---------- offloaded ---------- */
+function renderOff(){
+  const n=S.offloaded.length;
+  $('#offSub').textContent=n?`${plural(n,'app')} · ${fmt(sum(S.offloaded,'packed'))} packed, encrypted. Each keeps its settings and data.`:'Nothing here yet.';
+  renderAsk();
+  $('#offList').innerHTML=n?S.offloaded.map(o=>o.confirm?
+   `<div class="row cols-off confirm" data-id="${o.k}"><div class="ask"><b>Delete ${o.name}'s archive for good?</b><span>Its settings and data go with it. This can't be undone.</span></div><div class="rowact"><button class="btn" data-a="nodel">Cancel</button><button class="btn danger" data-a="del">Yes, delete ${o.name}</button></div></div>`:
+   `<div class="row cols-off" data-id="${o.k}">
+     <div class="app">${IC(o)}<div style="min-width:0"><div class="nm">${o.name}</div><div class="vr">${o.ver} · was ${fmt(o.removed)}</div></div></div>
+     <div><span class="badge tagno">${pad(o.tag)}</span></div>
+     <div class="mute">${dShort(o.when)}</div>
+     <div>${o.status?`<span class="status"><span>${o.status.label}</span><span class="pb"><i style="width:${o.status.pct}%"></i></span></span>`:o.away?`<div class="mute">${o.on}</div><div class="old" style="font-size:12px">Not connected</div>`:`<span class="mute">${o.on}</span>`}</div>
+     <div class="r">${fmt(o.packed)}</div>
+     <div class="rowact"><button class="btn" data-a="restore" ${o.away||o.status||S.busy?'disabled':''} title="${o.away?'Connect '+o.on+' to restore':''}">Restore</button><button class="btn quiet ell" data-a="more" aria-label="More for ${o.name}" aria-haspopup="menu" ${o.status?'disabled':''}>${ELL}</button></div></div>`).join(''):
+   `<div class="empty"><strong>Nothing offloaded</strong>Offload packs an app with its settings and data and removes it from this Mac. Restore puts it back exactly as it was.</div>`;
+}
+function renderAsk(){
+  const b=$('#askband'), o=S.ask&&S.offloaded.find(x=>x.k===S.ask), inst=o&&app(o.id);
+  if(!o||!inst){ b.hidden=true; return; }
+  const newer=inst.ver.localeCompare(o.ver,undefined,{numeric:true})>0;
+  b.innerHTML=`${IC(o,'sm')}<div><b>${inst.name} ${inst.ver} is installed</b><span>It's ${newer?'newer':'older'} than the offloaded ${o.ver}. Keep it and bring back only the settings and data, or replace it.</span></div><div class="acts"><button class="btn quiet" data-a="askno">Cancel</button><button class="btn" data-a="keep">Keep installed app</button><button class="btn" data-a="replace">Replace it</button></div>`;
+  b.hidden=false;
+}
+async function unpack(o,label){
+  const t0=performance.now(), dur=1400*FAST;
+  await new Promise(res=>{const step=t=>{const u=Math.min(1,(t-t0)/dur); o.status={label:label,pct:u*100}; renderOff(); u<1?requestAnimationFrame(step):res();}; requestAnimationFrame(step);});
+  o.status={label:'Checking files',pct:100}; renderOff(); await pwait(320);
+}
+async function restore(id,how){
+  const g0=gen, o=S.offloaded.find(x=>x.k===id); if(!o||o.away||o.status) return;
+  const inst=app(o.id);
+  if(inst&&!how){ S.ask=id; const b=$('#askband'), was=!b.hidden; renderAsk(); if(!was) b.animate(reduce()?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:reduce()?200:300,easing:OUT}); return; }
+  S.ask=null; renderAsk(); S.busy=true;
+  await unpack(o,how==='keep'?'Bringing back settings and data':'Unpacking');
+  if(g0!==gen) return;
+  const row=$(`#offList .row[data-id="${id}"]`), ic=row&&row.querySelector('.ic');
+  const hi=findOffloadItem(o); if(hi) hi.state='restored';
+  let msg;
+  if(how==='keep'){ S.free+=o.packed-o.removed*.25; msg=`${o.name}'s settings and data are back. The installed app stayed.`; }
+  else if(how==='replace'){ const old=inst.ver; Object.assign(inst,{...o.app,days:0}); S.free-=o.removed-o.packed; msg=`${o.name} ${o.ver} replaced the installed ${old}.`; }
+  else { S.apps.push({...o.app,days:0}); S.free-=o.removed-o.packed; msg=`${o.name} is back, with its settings and data.`; }
+  const land=()=>{tick($('#nApps'),S.apps.length); bump($('#appsIcon'));};
+  if(reduce()||!ic||how==='keep') land(); else await fly(ic,$('#appsIcon'),{color:o.color,label:ini(o.name),onLand:land});
+  S.offloaded=S.offloaded.filter(x=>x!==o); tick($('#nOff'),S.offloaded.length);
+  await leaveRows([row]);
+  if(g0!==gen) return;
+  S.busy=false; renderOff(); side(); toast(msg);
+}
+
+/* ---------- history ---------- */
+function entryTitle(h){ const n=h.items.length, v=h.kind==='offload'?'Offloaded':'Uninstalled'; return n===1?`${v} ${h.items[0].app.name}`:`${v} ${n} apps`; }
+function itemState(i){ return {trash:'In the Trash',back:'Put back',emptied:'Trash was emptied',offloaded:'In Offloaded',restored:'Restored',deleted:'Archive deleted'}[i.state]; }
+function entryState(h){
+  const s=new Set(h.items.map(i=>i.state));
+  if(s.size===1) return itemState(h.items[0]);
+  if(h.kind==='uninstall') return s.has('trash')?'Partly put back':'Put back';
+  return s.has('offloaded')?'Partly restored':'Restored';
+}
+function renderHist(){
+  $('#histList').innerHTML=S.history.map(h=>`<div class="row cols-hist link" data-h="${h.id}" role="row" tabindex="0">
+    <div class="app"><div class="stack">${h.items.slice(0,3).map(i=>IC(i.app,'sm')).join('')}</div><div class="nm" style="margin-left:8px">${entryTitle(h)}</div></div>
+    <div class="mute">${dShort(h.when)} at ${tm(h.when)}</div>
+    <div class="${entryState(h)==='In the Trash'||entryState(h)==='Partly put back'?'':'mute'}">${entryState(h)}</div>
+    <div class="r">${fmt(sum(h.items,'removed'))}</div><div>${CHEV}</div></div>`).join('');
+}
+function renderEntry(){
+  const h=S.history.find(x=>x.id===S.entry); if(!h) return;
+  const files=sum(h.items,'files'), canPick=h.kind==='uninstall';
+  $('#eT').textContent=entryTitle(h);
+  $('#eS').textContent=`${dLong(h.when)} at ${tm(h.when)} · ${fmt(sum(h.items,'removed'))} · ${files} items`;
+  const avail=h.items.filter(i=>i.state==='trash');
+  [...S.picked].forEach(id=>{ if(!avail.find(i=>i.app.id===id)) S.picked.delete(id); });
+  $('#eEnd').innerHTML=canPick&&avail.length?(S.picked.size===avail.length?'<button class="btn quiet" id="eClr">Clear selection</button>':'<button class="btn quiet" id="eAll">Select all</button>'):h.kind==='offload'&&h.items.some(i=>i.state==='offloaded')?'<button class="btn" data-nav="offloaded">Open Offloaded</button>':'';
+  $('#eList').innerHTML=h.items.map(i=>{const a=i.app, ok=i.state==='trash', on=S.picked.has(a.id);
+    return `<div class="row cols-entry ${on?'sel':''}" data-id="${a.id}" role="row" ${ok?'tabindex="0"':''}>
+    ${canPick?CB(on,!ok,'Pick '+a.name):'<span></span>'}
+    <div class="app">${IC(a)}<div><div class="nm">${a.name}</div><div class="vr">${a.ver}</div></div></div>
+    <div class="mute">${a.src}</div>
+    <div class="${ok?'':'mute'}">${itemState(i)}${i.tag&&i.state==='offloaded'?` · ${pad(i.tag)}`:''}</div>
+    <div class="mute">${plural(i.files,'item')}</div>
+    <div class="r">${fmt(i.removed)}</div></div>`;}).join('');
+  const b=$('#eBar'), n=S.picked.size; b.classList.toggle('on',n>0);
+  if(n) b.innerHTML=`<div class="sum">${n===1?'1 app picked':n+' apps picked'} <span>· back from the Trash</span></div><span class="gap"></span><button class="btn quiet" id="eBarClr">Clear</button><button class="btn primary" id="ePut">Put back ${plural(n,'app')}</button>`;
+}
+function pick(id,on,kb){
+  const h=S.history.find(x=>x.id===S.entry), i=h&&h.items.find(x=>x.app.id===id); if(!i||i.state!=='trash') return;
+  on??=!S.picked.has(id); on?S.picked.add(id):S.picked.delete(id); renderEntry();
+  if(kb){ const r=$(`#eList .row[data-id="${id}"]`); if(r) r.focus({preventScroll:true}); }
+}
+async function putBack(entryId,ids){
+  const h=S.history.find(x=>x.id===entryId); if(!h) return;
+  const its=h.items.filter(i=>i.state==='trash'&&ids.includes(i.app.id)); if(!its.length) return;
+  S.picked.clear();
+  await bringBack(its.map(i=>i.app),$('#trash'),{leave:a=>{const i=its.find(x=>x.app.id===a.id); if(i) i.state='back'; side();}});
+  toast(its.length===1?`${its[0].app.name} is back in Applications.`:`${its.length} apps are back in Applications.`);
+}
+
+/* ---------- menus ---------- */
+function closeMenus(){ $$('.menu').forEach(m=>m.remove()); }
+function openMenu(row,o){
+  closeMenus();
+  const m=document.createElement('div'); m.className='menu'; m.setAttribute('role','menu');
+  m.innerHTML=`<button role="menuitem" data-a="restore" ${o.away?'disabled':''}>Restore</button><button role="menuitem" data-a="replace" ${o.away?'disabled':''}>Restore and replace what's there</button><button role="menuitem" data-a="elsewhere" ${o.away?'disabled':''}>Restore to another location…</button><button role="menuitem" data-finder>Show archive in Finder</button><hr><button role="menuitem" class="red" data-a="askdel" ${o.away?'disabled':''}>Delete forever…</button>`;
+  row.appendChild(m); m.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+  if(!reduce()) m.animate([{opacity:0,transform:'translateY(-4px) scale(.98)'},{opacity:1,transform:'none'}],{duration:160,easing:OUT});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(!t.closest('.menu')&&!t.closest('[data-a="more"]')) closeMenus();
+  if(t.closest('#coachX')){ store.set('crateloft-demo-tips','off'); coach(); return; }
+  if(t.closest('#tipsAgain')){ store.set('crateloft-demo-tips','on'); coach(); return; }
+  if(t.closest('[data-finder]')){ closeMenus(); toast('In the app, this opens Finder. The demo skips it.'); return; }
+  if(t.closest('[data-drive]')){ toast('The demo has no drives to choose from.'); return; }
+  const nav=t.closest('[data-nav]'); if(nav){ if(!S.busy&&!sheetOpen()){ S.ask=null; scene(nav.dataset.nav); } return; }
+  if(sheetOpen()){
+    if(t.closest('#shCancel')||t===$('#scrim')){closeSheet();return;}
+    if(t.closest('#shGo')){run();return;}
+    const p=t.closest('[data-p]'); if(p){S.focus=p.dataset.p; renderPicks(); renderSheet(); return;}
+    if(t.closest('#selAll')){S.plan[S.focus].forEach(g=>g.on=true); renderSheet(); renderPicks(); return;}
+    if(t.id==='det'){S.showPaths=t.checked; $('#files').classList.toggle('details',t.checked); return;}
+    const g=t.closest('.grp'); if(g&&t.matches('input')){S.plan[S.focus][+g.dataset.g].on=t.checked; renderSheet(); renderPicks(); return;}
+    return;
+  }
+  if(S.view==='apps'&&!S.busy){
+    const chip=t.closest('[data-f]'); if(chip){S.filter=chip.dataset.f; flipRows($('#list'),renderApps); return;}
+    const so=t.closest('[data-sort]'); if(so){const k=so.dataset.sort; const was=S.filter==='large'; if(was) S.filter='all'; S.sort={key:k,dir:!was&&S.sort.key===k?-S.sort.dir:(k==='name'||k==='src'?1:-1)}; flipRows($('#list'),renderApps); return;}
+    if(t.closest('#banB')){const u=S.apps.filter(unusedApp), all=u.every(a=>S.sel.has(a.id)); if(!all) mark('sel');
+      const go=u.filter(a=>S.sel.has(a.id)===all); go.forEach((a,i)=>setTimeout(()=>toggle(a.id,!all),reduce()?0:i*60)); return;}
+    if(t.closest('#clr')){[...S.sel].forEach(id=>toggle(id,false)); return;}
+    if(t.closest('#bOff')){openSheet('offload');return;} if(t.closest('#bUn')){openSheet('uninstall');return;}
+    const row=t.closest('#list .row'); if(row){ if(t.matches('input')) {toggle(row.dataset.id,t.checked); return;} toggle(row.dataset.id); return; }
+  }
+  if(S.view==='done'){
+    if(t.closest('#dOk')){ await scene('apps',{dir:-1}); return; }
+    if(t.closest('#dUndo')){ const L=S.last; if(!L) return; S.last=null;
+      if(L.mode==='offload'){ mark('back');
+        const recs=S.offloaded.filter(o=>L.apps.some(a=>a.id===o.id&&o.tag>=L.tags[0]&&o.tag<=L.tags[1]));
+        await bringBack(L.apps.filter(a=>recs.some(o=>o.id===a.id)),$('#boxIcon'),{leave:a=>{const o=recs.find(x=>x.id===a.id); if(!o) return; S.free-=o.removed-o.packed; const hi=findOffloadItem(o); if(hi) hi.state='restored'; S.offloaded=S.offloaded.filter(x=>x!==o); tick($('#nOff'),S.offloaded.length); side();}});
+        toast(L.apps.length===1?`${L.apps[0].name} is back, with its settings and data.`:`${L.apps.length} apps are back, with their settings and data.`);
+      } else await putBack(L.entry,L.apps.map(a=>a.id));
+      return; }
+  }
+  if(S.view==='history'){ const r=t.closest('[data-h]'); if(r){ S.entry=r.dataset.h; S.picked.clear(); scene('entry'); } return; }
+  if(S.view==='entry'&&!S.busy){
+    if(t.closest('#crumb')){ scene('history',{dir:-1}); return; }
+    const h=S.history.find(x=>x.id===S.entry);
+    if(t.closest('#eAll')){ h.items.filter(i=>i.state==='trash').forEach(i=>S.picked.add(i.app.id)); renderEntry(); return; }
+    if(t.closest('#eClr')||t.closest('#eBarClr')){ S.picked.clear(); renderEntry(); return; }
+    if(t.closest('#ePut')){ putBack(S.entry,[...S.picked]); return; }
+    const row=t.closest('#eList .row'); if(row){ if(t.matches('input')){pick(row.dataset.id,t.checked);return;} pick(row.dataset.id); return; }
+  }
+  if(S.view==='offloaded'){
+    const a=t.closest('[data-a]'); if(!a||a.disabled) return;
+    const act=a.dataset.a, row=a.closest('.row'), id=row?row.dataset.id:S.ask, o=S.offloaded.find(x=>x.k===id);
+    if(act==='askno'){ S.ask=null; renderAsk(); return; }
+    if(act==='keep'||act==='replace'&&!row){ restore(S.ask,act); return; }
+    if(!o) return;
+    closeMenus();
+    if(act==='restore'){ restore(id); return; }
+    if(act==='replace'){ restore(id,app(o.id)?'replace':null); return; }
+    if(act==='elsewhere'){ toast('The demo restores to the original place only.'); return; }
+    if(act==='more'){ openMenu(row,o); return; }
+    if(act==='askdel'){ S.offloaded.forEach(x=>x.confirm=false); o.confirm=true; renderOff(); $(`#offList .row[data-id="${id}"] [data-a="nodel"]`)?.focus({preventScroll:true}); return; }
+    if(act==='nodel'){ o.confirm=false; renderOff(); return; }
+    if(act==='del'){ await leaveRows([row]); S.offloaded=S.offloaded.filter(x=>x!==o); if(!o.away) S.free+=o.packed; const hi=findOffloadItem(o); if(hi) hi.state='deleted'; if(S.ask===id) S.ask=null; renderOff(); side(); toast(`Deleted ${o.name}'s archive.`); return; }
+  }
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value; renderApps();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if($('.menu')){closeMenus(); return;}
+    if(sheetOpen()){closeSheet(); return;}
+    const c=S.offloaded.find(o=>o.confirm); if(c&&S.view==='offloaded'){c.confirm=false; renderOff(); return;}
+    if(S.ask&&S.view==='offloaded'){S.ask=null; renderAsk(); return;}
+    if(S.view==='entry'&&!S.busy){scene('history',{dir:-1}); return;}
+  }
+  const r=e.target.closest&&e.target.closest('.row');
+  if(e.key===' '&&r&&!e.target.matches('input,button')){
+    if(r.closest('#list')){e.preventDefault(); toggle(r.dataset.id);}
+    else if(r.closest('#eList')){e.preventDefault(); pick(r.dataset.id,undefined,true);}
+  }
+  if((e.key==='Enter'||e.key===' ')&&r&&r.dataset.h){e.preventDefault(); S.entry=r.dataset.h; S.picked.clear(); scene('entry');}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&r){const n=e.key==='ArrowDown'?r.nextElementSibling:r.previousElementSibling; if(n&&n.classList.contains('row')){e.preventDefault(); n.focus();}}
+});
+
+/* ---------- demo controls ---------- */
+const mqDark=matchMedia('(prefers-color-scheme: dark)'), mqRM=matchMedia('(prefers-reduced-motion: reduce)');
+let themeSet=QS.get('theme'), motionSet=QS.get('motion');
+function applyTheme(){ const dark=themeSet?themeSet==='dark':mqDark.matches; document.documentElement.dataset.theme=dark?'dark':'light'; $('#tDark').setAttribute('aria-pressed',dark); $('#tDark').textContent=dark?'Light':'Dark'; $('#tDark').setAttribute('aria-label',dark?'Switch to light':'Switch to dark'); }
+function applyMotion(){ const rm=motionSet?motionSet==='reduced':mqRM.matches; document.body.classList.toggle('rm',rm); $('#tMotion').textContent='Motion: '+(rm?'reduced':'full'); $('#tMotion').setAttribute('aria-pressed',rm); }
+mqDark.addEventListener('change',()=>{ if(!themeSet) applyTheme(); });
+mqRM.addEventListener('change',()=>{ if(!motionSet) applyMotion(); });
+$('#tDark').onclick=()=>{ themeSet=document.documentElement.dataset.theme==='dark'?'light':'dark'; applyTheme(); };
+$('#tMotion').onclick=()=>{ motionSet=document.body.classList.contains('rm')?'full':'reduced'; applyMotion(); };
+$('#tReset').onclick=()=>{ document.getAnimations().forEach(a=>{ if(a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('.fx')) a.cancel(); }); $$('.fx').forEach(f=>f.remove());
+  S=seed(); closeSheet(); $('#q').value=''; $('#bar').classList.remove('on'); $('#eBar').classList.remove('on'); gen++; show('apps'); coach(); toast('Demo reset.'); };
+applyTheme(); applyMotion();
+
+function fit(){
+  const h=$('#holder'), W=h.clientWidth, H=h.clientHeight, st=$('#stage');
+  const k=Math.min(W/1440,H/880,1.15);
+  st.style.transform=`scale(${k})`; st.style.left=Math.max(0,(W-1440*k)/2)+'px'; st.style.top=(W<900?12:Math.max(0,(H-880*k)/2))+'px';
+}
+addEventListener('resize',fit);
+function narrowCheck(){ const n=$('#narrow'); n.hidden=!(innerWidth<900&&store.get('crateloft-demo-narrow')!=='ok'); }
+$('#narrowGo').onclick=()=>{ store.set('crateloft-demo-narrow','ok'); narrowCheck(); fit(); };
+addEventListener('resize',narrowCheck);
+
+/* Read-only summary for automated checks. */
+window.crateloftDemo={state:()=>({view:S.view,busy:S.busy,apps:S.apps.map(a=>a.id).sort(),offloaded:S.offloaded.map(o=>o.id+':'+o.tag),free:+(S.free/GB).toFixed(3),trash:+(trash()/GB).toFixed(3),sel:[...S.sel],history:S.history.map(h=>h.id+':'+h.items.map(i=>i.state).join(','))})};
+
+show('apps'); coach(); narrowCheck(); fit();
+
+/* ?state= jumps, used for screenshots */
+const sq=QS.get('state');
+if(sq==='narrow'){ store.set('crateloft-demo-narrow',''); narrowCheck(); }
+if(sq&&sq.startsWith('review')){ S.apps.filter(unusedApp).forEach(a=>S.sel.add(a.id)); if(sq==='review-uninstall') S.sel.add('clip'); renderApps(); openSheet(sq==='review-uninstall'?'uninstall':'offload'); if(QS.get('focus')){S.focus=QS.get('focus'); renderPicks(); renderSheet();} }
+if(sq==='selected'){ S.apps.filter(unusedApp).forEach(a=>S.sel.add(a.id)); renderApps(); }
+if(sq==='offloaded') show('offloaded');
+if(sq==='restore-ask'){ show('offloaded'); restore('cobalt-40'); }
+if(sq==='delete-ask'){ show('offloaded'); S.offloaded[1].confirm=true; renderOff(); }
+if(sq==='history') show('history');
+if(sq==='entry'){ S.entry='h4'; S.picked=new Set(['pebble','marrow']); show('entry'); }
+})();
+</script>
+</body>
+</html>
