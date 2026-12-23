@@ -18,7 +18,12 @@ Crateloft never touches Documents, Desktop, Downloads, iCloud Drive or anything 
 
 ## Download
 
-Signed builds will be on the [Releases](https://github.com/wingedpanther/crateloft/releases) page.
+Get the zip from [Releases](https://github.com/wingedpanther/crateloft/releases). Version 0.1.0 is a preview and isn't notarized yet, so macOS blocks it the first time you open it:
+
+- macOS 15 or later: open Crateloft and click Done. Then go to System Settings › Privacy & Security and click Open Anyway.
+- macOS 14: Control-click Crateloft in Finder and choose Open.
+
+This build can't use the privileged helper, which needs a signed build, so it asks for your password when it moves apps installed for all users.
 
 ## Build from source
 
