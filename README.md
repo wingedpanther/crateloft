@@ -2,6 +2,8 @@
 
 A Mac app that puts big apps away and brings them back the way they were.
 
+Website and browser demo: https://wingedpanther.github.io/crateloft/
+
 Offload packs an app, its settings and its data into one encrypted archive. The archive lives on your Mac or an external drive. Crateloft reads it back and checks every file's SHA-256 before it removes anything. Restore puts every file back where it was. Uninstall sends the app and the files it left around to the Trash, and Put back undoes it.
 
 [Try the demo in your browser](https://wingedpanther.github.io/crateloft/demo/) with sample apps. It doesn't touch your computer.
@@ -18,14 +20,14 @@ Crateloft never touches Documents, Desktop, Downloads, iCloud Drive or anything 
 
 ## Download
 
-Get the zip from [Releases](https://github.com/wingedpanther/crateloft/releases). Version 0.1.0 is a preview and isn't notarized yet, so macOS blocks it the first time you open it:
+Download [Crateloft.zip](https://github.com/wingedpanther/crateloft/releases/latest/download/Crateloft.zip), the newest build. Older versions are on [Releases](https://github.com/wingedpanther/crateloft/releases). Version 0.1.0 is a preview and isn't notarized yet, so macOS blocks it the first time you open it:
 
 - macOS 15 or later: open Crateloft and click Done. Then go to System Settings › Privacy & Security and click Open Anyway.
 - macOS 14: Control-click Crateloft in Finder and choose Open.
 
 This build can't use the privileged helper, which needs a signed build, so it asks for your password when it moves apps installed for all users.
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the universal zip and attaches it to the release.
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the universal zip and attaches it to the release as `Crateloft-<version>.zip` and `Crateloft.zip`.
 
 ## Build from source
 

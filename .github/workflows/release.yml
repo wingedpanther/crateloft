@@ -18,6 +18,10 @@ on:
         description: "Build and check only, without creating or updating a release"
         type: boolean
         default: true
+      prerelease:
+        description: "Mark a new release as a prerelease (releases/latest skips those)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -100,6 +104,7 @@ jobs:
       - name: Checksum
         run: |
           cd "$RUNNER_TEMP/out"
+          cp "Crateloft-$VERSION.zip" Crateloft.zip
           shasum -a 256 "Crateloft-$VERSION.zip" | tee "Crateloft-$VERSION.zip.sha256"
 
       - uses: actions/upload-artifact@v4
@@ -108,17 +113,23 @@ jobs:
           path: |
             ${{ runner.temp }}/out/Crateloft-${{ env.VERSION }}.zip
             ${{ runner.temp }}/out/Crateloft-${{ env.VERSION }}.zip.sha256
+            ${{ runner.temp }}/out/Crateloft.zip
 
       - name: Release
         if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
           cd "$RUNNER_TEMP/out"
-          files=("Crateloft-$VERSION.zip" "Crateloft-$VERSION.zip.sha256")
+          # Crateloft.zip keeps releases/latest/download/Crateloft.zip pointing at the newest build.
+          files=("Crateloft-$VERSION.zip" "Crateloft-$VERSION.zip.sha256" Crateloft.zip)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${files[@]}" --clobber
-          else
+          elif [[ "$PRERELEASE" == "true" || "$TAG" == *-* ]]; then
+            # Tags like v0.3.0-beta.1 become prereleases too. releases/latest skips them.
             gh release create "$TAG" "${files[@]}" --prerelease --generate-notes --title "Crateloft $VERSION"
+          else
+            gh release create "$TAG" "${files[@]}" --latest --generate-notes --title "Crateloft $VERSION"
           fi
