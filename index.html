@@ -180,6 +180,11 @@ h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:650;letter-spaci
 .plan li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .plan li .tick{margin-top:2px}
 .plans-note{font-size:14px;color:var(--mute);margin-top:24px}
+.first-open{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--mute)}
+.first-open .fo-h{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.plan .first-open ul{margin-top:10px;border-top:0;display:grid;gap:8px}
+.plan .first-open li{display:block;padding:0;border-bottom:0;font-size:13.5px}
+.first-open .os{color:var(--ink);font-weight:600}
 .plans-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 .plan-acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
@@ -418,8 +423,16 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
         </ul>
         <div class="plan-acts">
           <a class="btn go" href="https://github.com/wingedpanther/crateloft/releases/latest/download/Crateloft.zip">Download Crateloft</a>
-          <a class="quiet" href="https://github.com/wingedpanther/crateloft#download">How to open it</a>
+          <a class="quiet" href="#first-open">How to open it</a>
           <a class="quiet" href="https://github.com/wingedpanther/crateloft">Source code</a>
+        </div>
+        <div class="first-open" id="first-open">
+          <p class="fo-h">The first time you open it</p>
+          <p>0.1.0 is a preview and isn't notarized yet, so macOS stops it the first time.</p>
+          <ul>
+            <li><span class="os">macOS 15 or later:</span> open Crateloft and click Done, then go to System Settings › Privacy &amp; Security and click Open Anyway.</li>
+            <li><span class="os">macOS 14:</span> Control-click Crateloft in Finder and choose Open.</li>
+          </ul>
         </div>
       </div>
       <div class="plan">
@@ -435,7 +448,6 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
         </div>
       </div>
     </div>
-    <p class="plans-note">0.1.0 is a preview and isn't notarized yet, so macOS asks you to allow it once.</p>
   </div>
 </section>
 
@@ -443,6 +455,10 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   <div class="wrap faq">
     <h2>Questions</h2>
     <div class="qs">
+      <details>
+        <summary>Why does macOS stop me opening it?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></summary>
+        <div class="a"><p>0.1.0 isn't notarized yet, so macOS asks you to allow it once. On macOS 15 or later, open Crateloft and click Done, then go to System Settings › Privacy &amp; Security and click Open Anyway. On macOS 14, Control-click Crateloft in Finder and choose Open.</p><p>Once releases are notarized, macOS won't ask.</p></div>
+      </details>
       <details>
         <summary>Why does it ask for Full Disk Access?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></summary>
         <div class="a"><p>macOS hides other apps' data folders unless you allow it. Crateloft needs to see them to find everything an app left behind. Without it, Crateloft still works and tells you which files it couldn't see.</p></div>
