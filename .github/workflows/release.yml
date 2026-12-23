@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to build, like v0.2.0"
+        description: "Tag to build, like v0.2.0 (a branch such as main works for dry runs)"
         required: true
       dry_run:
         description: "Build and check only, without creating or updating a release"

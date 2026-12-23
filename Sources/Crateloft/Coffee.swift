@@ -51,7 +51,7 @@ enum Coffee {
     static var display: String { Links.coffee.host.map { $0 + Links.coffee.path } ?? Links.coffee.absoluteString }
 
     /// Black on white at whole pixels, so phones read it in dark mode too.
-    static let qr: NSImage? = {
+    @MainActor static let qr: NSImage? = {
         guard let f = CIFilter(name: "CIQRCodeGenerator") else { return nil }
         f.setValue(Data(Links.coffee.absoluteString.utf8), forKey: "inputMessage")
         f.setValue("M", forKey: "inputCorrectionLevel")
