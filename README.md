@@ -25,6 +25,8 @@ Get the zip from [Releases](https://github.com/wingedpanther/crateloft/releases)
 
 This build can't use the privileged helper, which needs a signed build, so it asks for your password when it moves apps installed for all users.
 
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the universal zip and attaches it to the release.
+
 ## Build from source
 
 You need Xcode 16 or later. Build output goes to `$TMPDIR`.

@@ -1,0 +1,124 @@
+# Builds Crateloft and attaches it to a GitHub release when a v* tag is pushed.
+# Run it by hand with a tag and dry_run to build and check without releasing.
+#
+# Builds are signed ad hoc. These repository secrets turn on Developer ID signing and notarization:
+#   DEVELOPER_ID_P12_BASE64, DEVELOPER_ID_P12_PASSWORD   the Developer ID Application certificate (.p12)
+#   NOTARY_APPLE_ID, NOTARY_TEAM_ID, NOTARY_PASSWORD     an Apple ID, its team and an app-specific password
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build, like v0.2.0"
+        required: true
+      dry_run:
+        description: "Build and check only, without creating or updating a release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      SIGNED: ${{ secrets.DEVELOPER_ID_P12_BASE64 != '' && secrets.NOTARY_APPLE_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Toolchain
+        run: |
+          swift --version
+          xcodebuild -version
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: swift test
+
+      - name: Build
+        run: |
+          CRATELOFT_SIGN=- CRATELOFT_ARCHS="arm64 x86_64" CRATELOFT_VERSION="$VERSION" \
+          CRATELOFT_OUT="$RUNNER_TEMP/out" CRATELOFT_SCRATCH="$RUNNER_TEMP/build" scripts/bundle.sh
+          app="$RUNNER_TEMP/out/Crateloft.app"
+          for f in Crateloft CrateloftHelper; do
+            archs="$(lipo -archs "$app/Contents/MacOS/$f")"
+            echo "$f: $archs"
+            [[ "$archs" == *arm64* && "$archs" == *x86_64* ]] || { echo "$f is not universal"; exit 1; }
+          done
+          codesign --verify --deep --strict "$app"
+          echo "APP=$app" >> "$GITHUB_ENV"
+
+      - name: Sign with Developer ID
+        if: env.SIGNED == 'true'
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          kc="$RUNNER_TEMP/signing.keychain-db"
+          pw="$(uuidgen)"
+          security create-keychain -p "$pw" "$kc"
+          security set-keychain-settings -lut 21600 "$kc"
+          security unlock-keychain -p "$pw" "$kc"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/id.p12"
+          security import "$RUNNER_TEMP/id.p12" -k "$kc" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/id.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$pw" "$kc" >/dev/null
+          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+          id="$(security find-identity -v -p codesigning "$kc" | grep -m1 -o '"Developer ID Application[^"]*"' | tr -d '"')"
+          [[ -n "$id" ]] || { echo "No Developer ID Application identity in the certificate"; exit 1; }
+          codesign --force --options runtime --timestamp --sign "$id" \
+            --identifier io.github.wingedpanther.crateloft.helper "$APP/Contents/MacOS/CrateloftHelper"
+          codesign --force --options runtime --timestamp --sign "$id" "$APP"
+          codesign --verify --deep --strict "$APP"
+
+      - name: Zip
+        run: |
+          cd "$RUNNER_TEMP/out"
+          ditto -c -k --keepParent Crateloft.app "Crateloft-$VERSION.zip"
+
+      - name: Notarize
+        if: env.SIGNED == 'true'
+        env:
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_TEAM_ID: ${{ secrets.NOTARY_TEAM_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          xcrun notarytool submit "Crateloft-$VERSION.zip" --wait \
+            --apple-id "$NOTARY_APPLE_ID" --team-id "$NOTARY_TEAM_ID" --password "$NOTARY_PASSWORD"
+          xcrun stapler staple Crateloft.app
+          rm "Crateloft-$VERSION.zip"
+          ditto -c -k --keepParent Crateloft.app "Crateloft-$VERSION.zip"
+
+      - name: Checksum
+        run: |
+          cd "$RUNNER_TEMP/out"
+          shasum -a 256 "Crateloft-$VERSION.zip" | tee "Crateloft-$VERSION.zip.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crateloft-${{ env.VERSION }}
+          path: |
+            ${{ runner.temp }}/out/Crateloft-${{ env.VERSION }}.zip
+            ${{ runner.temp }}/out/Crateloft-${{ env.VERSION }}.zip.sha256
+
+      - name: Release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          files=("Crateloft-$VERSION.zip" "Crateloft-$VERSION.zip.sha256")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+          else
+            gh release create "$TAG" "${files[@]}" --prerelease --generate-notes --title "Crateloft $VERSION"
+          fi
